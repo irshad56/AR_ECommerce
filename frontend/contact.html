@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us - Andhra Ruchulu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="main-header">
+
+    <div class="logo">
+        <h1 id="site-title" data-i18n="siteTitle">Andhra Ruchulu</h1>
+        <p id="site-tagline" data-i18n="siteTagline">Authentic Homemade Andhra Foods</p>
+    </div>
+
+    <div class="header-right">
+
+        <!-- Language Switch -->
+        <select onchange="changeLanguage(this.value)" class="language-select" id="language-select">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="kn">ಕನ್ನಡ</option>
+        </select>
+
+        <!-- Auth Buttons -->
+        <a href="index.html" class="auth-btn" data-i18n="homeLink">Home</a>
+        <a href="login.html" class="auth-btn" data-i18n="loginLink">Login</a>
+        <a href="register.html" class="auth-btn register-btn" data-i18n="registerLink">Register</a>
+        <a href="admin-login.html" class="auth-btn">Admin</a>
+        <a href="contact.html" class="auth-btn" data-i18n="contactLink">Contact</a>
+
+    </div>
+     <span id="welcome-user"></span>
+
+</header>
+
+
+<!-- ================= CONTACT INFO ================= -->
+<section class="contact-section">
+    <h2 data-i18n="contactHeader">Contact Us</h2>
+    <p data-i18n="contactIntro">We'd love to hear from you! Reach out to our administrator using the details below:</p>
+    <ul>
+        <li><span data-i18n="phoneLabel">Phone:</span> <a href="tel:+919676914819">+91 96769 14819</a></li>
+        <li><span data-i18n="emailLabel">Email:</span> <a href="mailto:pavannadiu320@gmail.com">pavannadiu320@gmail.com</a></li>
+    </ul>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="main-footer">
+    <p data-i18n="footerContact" class="contact-info">Contact: +91 96769 14819 | pavannadiu320@gmail.com</p>
+    <p>© 2026 Andhra Ruchulu | Fresh Homemade Foods</p>
+    <p>Made with ❤️ in Andhra Pradesh</p>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Andhra Ruchulu</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+<!-- HEADER copied from index for language switching -->
+<header class="main-header">
+    <div class="logo">
+        <h1 id="site-title" data-i18n="siteTitle">Andhra Ruchulu</h1>
+        <p id="site-tagline" data-i18n="siteTagline">Authentic Homemade Andhra Foods</p>
+    </div>
+    <div class="header-right">
+        <select onchange="changeLanguage(this.value)" class="language-select" id="language-select">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="kn">ಕನ್ನಡ</option>
+        </select>
+        <a href="index.html" class="auth-btn" data-i18n="homeLink">Home</a>
+        <a href="login.html" class="auth-btn" data-i18n="loginLink">Login</a>
+        <a href="register.html" class="auth-btn register-btn" data-i18n="registerLink">Register</a>
+        <a href="admin-login.html" class="auth-btn">Admin</a>
+        <a href="contact.html" class="auth-btn" data-i18n="contactLink">Contact</a>
+    </div>
+</header>
+
+<div class="auth-box">
+    <h2 data-i18n="loginTitle">Login</h2>
+
+    <input type="text" id="login-identifier" 
+        placeholder="Email or Phone Number" data-i18n-placeholder="emailOrPhone">
+
+    <input type="text" id="login-location" 
+        placeholder="Location (optional)" data-i18n-placeholder="location">
+
+    <input type="password" id="login-password" 
+        placeholder="Password" data-i18n-placeholder="password">
+
+    <button onclick="login()" data-i18n="loginBtn">Login</button>
+    <p><a href="forgot.html">Forgot password?</a></p>
+
+    <p><span data-i18n="dontHaveAccount">Don't have account?</span> 
+        <a href="register.html" data-i18n="registerLink">Register</a>
+    </p>
+    <p><a href="contact.html" data-i18n="contactLink">Contact Us</a></p>
+</div>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

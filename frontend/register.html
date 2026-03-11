@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Andhra Ruchulu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER copied from index for language switching -->
+<header class="main-header">
+    <div class="logo">
+        <h1 id="site-title" data-i18n="siteTitle">Andhra Ruchulu</h1>
+        <p id="site-tagline" data-i18n="siteTagline">Authentic Homemade Andhra Foods</p>
+    </div>
+    <div class="header-right">
+        <select onchange="changeLanguage(this.value)" class="language-select" id="language-select">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+            <option value="kn">ಕನ್ನಡ</option>
+        </select>
+        <a href="index.html" class="auth-btn" data-i18n="homeLink">Home</a>
+        <a href="login.html" class="auth-btn" data-i18n="loginLink">Login</a>
+        <a href="register.html" class="auth-btn register-btn" data-i18n="registerLink">Register</a>
+        <a href="admin-login.html" class="auth-btn">Admin</a>
+        <a href="contact.html" class="auth-btn" data-i18n="contactLink">Contact</a>
+    </div>
+</header>
+
+<div class="auth-box">
+    <h2 data-i18n="createAccount">Create Account</h2>
+
+    <input type="text" id="reg-name" placeholder="Full Name" data-i18n-placeholder="fullName">
+
+    <input type="email" id="reg-email" placeholder="Email Address" data-i18n-placeholder="emailAddress">
+
+    <input type="tel" id="reg-phone" placeholder="Phone Number" data-i18n-placeholder="phoneNumber">
+
+    <input type="text" id="reg-location" placeholder="Location (e.g., City)" data-i18n-placeholder="location">
+
+    <input type="password" id="reg-password" placeholder="Password" data-i18n-placeholder="password">
+
+    <button onclick="register()" data-i18n="registerBtn">Register</button>
+
+    <p><span data-i18n="alreadyHaveAccount">Already have account?</span> 
+        <a href="login.html" data-i18n="loginLink">Login</a>
+    </p>
+    <p><a href="contact.html" data-i18n="contactLink">Contact Us</a></p>
+</div>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
