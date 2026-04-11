@@ -1,8 +1,10 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
 const cartItemSchema = mongoose.Schema({
     product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
-    quantity: { type: Number, required: true, default: 1 }
+    quantity: { type: Number, required: true, default: 1 },
+    selectedPrice: { type: Number, required: true }, // Price at time of adding to cart
+    variant: { type: String } // e.g., "500g" or "1kg"
 });
 
 const cartSchema = mongoose.Schema({
@@ -10,4 +12,4 @@ const cartSchema = mongoose.Schema({
     items: [cartItemSchema]
 }, { timestamps: true });
 
-module.exports = mongoose.model('Cart', cartSchema);
+module.exports = mongoose.model("Cart", cartSchema);

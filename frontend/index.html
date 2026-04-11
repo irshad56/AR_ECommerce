@@ -17,14 +17,14 @@
 <header class="main-header">
 
     <div class="logo">
-        <h1 id="site-title" data-i18n="siteTitle">Andhra Ruchulu</h1>
+        <h1 id="site-title" data-i18n="siteTitle">RK Andhra Ruchulu</h1>
         <p id="site-tagline" data-i18n="siteTagline">Authentic Homemade Andhra Foods</p>
     </div>
 
     <div class="header-right">
 
         <!-- Language Switch -->
-        <select onchange="changeLanguage(this.value)" class="language-select" id="language-select">
+        <select class="language-select" id="language-select">
             <option value="en">English</option>
             <option value="te">తెలుగు</option>
             <option value="kn">ಕನ್ನಡ</option>
@@ -55,9 +55,8 @@
 <section class="search-section">
     <input 
         type="text" 
-        id="searchInput" 
+        id="search-input" 
         placeholder="Search for pickles, snacks, chikkis..."
-        onkeyup="searchProducts()"
         data-i18n-placeholder="searchPlaceholder"
     >
 </section>
@@ -66,13 +65,13 @@
 <!-- ================= CATEGORY SLIDER ================= -->
 <section class="category-slider">
 
-    <button onclick="filterCategory('All')" data-i18n="catAll">All</button>
-    <button onclick="filterCategory('Veg Pickles')" data-i18n="catVegPickles">Veg Pickles</button>
-    <button onclick="filterCategory('Non-Veg Pickles')" data-i18n="catNonVegPickles">Non-Veg Pickles</button>
-    <button onclick="filterCategory('Snacks')" data-i18n="catSnacks">Snacks</button>
-    <button onclick="filterCategory('Chikkis')" data-i18n="catChikkis">Chikkis</button>
-    <button onclick="filterCategory('Laddus')" data-i18n="catLaddus">Laddus</button>
-    <button onclick="filterCategory('Powders')" data-i18n="catPowders">Powders</button>
+    <button class="category-filter-btn" data-category="All" data-i18n="catAll">All</button>
+    <button class="category-filter-btn" data-category="Veg Pickles" data-i18n="catVegPickles">Veg Pickles</button>
+    <button class="category-filter-btn" data-category="Non-Veg Pickles" data-i18n="catNonVegPickles">Non-Veg Pickles</button>
+    <button class="category-filter-btn" data-category="Snacks" data-i18n="catSnacks">Snacks</button>
+    <button class="category-filter-btn" data-category="Chikkis" data-i18n="catChikkis">Chikkis</button>
+    <button class="category-filter-btn" data-category="Laddus" data-i18n="catLaddus">Laddus</button>
+    <button class="category-filter-btn" data-category="Powders" data-i18n="catPowders">Powders</button>
 
 </section>
 
@@ -84,7 +83,7 @@
 
 
 <!-- ================= STICKY CART BUTTON ================= -->
-<div class="sticky-cart" onclick="toggleCart()">
+<div class="sticky-cart" id="sticky-cart">
     🛒 Cart (<span id="cart-count">0</span>)
 </div>
 
@@ -99,11 +98,11 @@
     <h3 id="total">Total: ₹0</h3>
 
     <div class="cart-buttons">
-        <button onclick="orderWhatsApp()" class="whatsapp-btn">
+        <button id="order-whatsapp-btn" class="whatsapp-btn">
             Order on WhatsApp
         </button>
 
-        <button onclick="payOnline()" class="payment-btn">
+        <button id="pay-online-btn" class="payment-btn">
             Pay Online
         </button>
     </div>
@@ -113,7 +112,7 @@
 <!-- ================= PAYMENT MODAL ================= -->
 <div class="payment-modal" id="payment-modal">
     <div class="payment-modal-content">
-        <span class="close-btn" onclick="closePaymentModal()">&times;</span>
+<span class="close-btn" id="payment-close-btn">&times;</span>
         
         <h2>Payment Options</h2>
         <p class="payment-subtitle">Choose your preferred payment method</p>
@@ -137,21 +136,21 @@
                     <h4>Or Enter UPI ID</h4>
                     <div class="upi-id-display">
                         <span id="upi-id-text">pavannadiu320@okhdfcbank</span>
-                        <button class="copy-btn" onclick="copyUPIId()">📋 Copy</button>
+                        <button class="copy-btn" id="copy-upi-btn">📋 Copy</button>
                     </div>
                     
                     <h4 style="margin-top: 20px;">Pay Using App</h4>
                     <div class="upi-apps">
-                        <button class="upi-app-btn" onclick="openUPIApp('googlepay')">
+                        <button class="upi-app-btn" data-app="googlepay">
                             <span>Google Pay</span>
                         </button>
-                        <button class="upi-app-btn" onclick="openUPIApp('phonepe')">
+                        <button class="upi-app-btn" data-app="phonepe">
                             <span>PhonePe</span>
                         </button>
-                        <button class="upi-app-btn" onclick="openUPIApp('paytm')">
+                        <button class="upi-app-btn" data-app="paytm">
                             <span>Paytm</span>
                         </button>
-                        <button class="upi-app-btn" onclick="openUPIApp('bhim')">
+                        <button class="upi-app-btn" data-app="bhim">
                             <span>BHIM</span>
                         </button>
                     </div>
@@ -170,8 +169,8 @@
         </div>
 
         <div class="payment-footer">
-            <button class="confirm-btn" onclick="confirmPaymentAndOrder()">✅ Payment Completed</button>
-            <button class="cancel-btn" onclick="closePaymentModal()">Cancel</button>
+            <button class="confirm-btn" id="confirm-payment-btn">✅ Payment Completed</button>
+            <button class="cancel-btn" id="cancel-payment-btn">Cancel</button>
         </div>
     </div>
 </div>
@@ -201,7 +200,6 @@
 
 
 <!-- ================= SCRIPTS ================= -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="script.js"></script>
 
 </body>

@@ -427,23 +427,34 @@ function displayProducts(productArray) {
 
         container.innerHTML += `
             <div class="product-card">
-                <img src="${product.image}"
-                     alt="${product.name}"
-                     onerror="this.onerror=null;this.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NgYGD4DwABAgEAjGRfLwAAAABJRU5ErkJggg=='">
+                <img class="product-image" src="${product.image}"
+                     alt="${product.name}">
                 <h3>${product.name}</h3>
 
                 <select id="price-${product.id}">
                     ${priceOptions}
                 </select>
 
-                <button onclick="addToCart(${product.id})">
+                <button class="add-to-cart-btn" data-product-id="${product.id}">
                     Add to Cart
                 </button>
             </div>
         `;
     });
+
+    attachProductImageErrorHandlers();
 }
 
+
+function attachProductImageErrorHandlers() {
+    const images = document.querySelectorAll('.product-image');
+    images.forEach(img => {
+        img.onerror = function() {
+            this.onerror = null;
+            this.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NgYGD4DwABAgEAjGRfLwAAAABJRU5ErkJggg==';
+        };
+    });
+}
 
 // ================= CATEGORY FILTER =================
 
@@ -469,7 +480,7 @@ function filterCategory(category) {
 function searchProducts() {
 
     const value = document
-        .getElementById("searchInput")
+        .getElementById("search-input")
         .value
         .toLowerCase();
 
@@ -594,23 +605,23 @@ function updateCart() {
         count += item.quantity;
 
         cartItems.innerHTML += `
-            <li class="cart-item">
+            <li class="cart-item" data-product-id="${item.id}" data-option="${encodeURIComponent(item.option)}">
                 <div>
                     <strong>${item.name}</strong><br>
                     <small>${item.option}</small>
                 </div>
 
                 <div class="qty-controls">
-                    <button onclick="changeQty(${item.id}, '${item.option}', -1)">−</button>
+                    <button class="change-qty-btn" data-change="-1">−</button>
                     <span>${item.quantity}</span>
-                    <button onclick="changeQty(${item.id}, '${item.option}', 1)">+</button>
+                    <button class="change-qty-btn" data-change="1">+</button>
                 </div>
 
                 <div>
                     ₹${item.price * item.quantity}
                 </div>
 
-                <button onclick="removeItem(${item.id}, '${item.option}')">
+                <button class="remove-item-btn">
                     ❌
                 </button>
             </li>
@@ -754,6 +765,7 @@ function closePaymentModal() {
 
 function generateUPIQRCode(amount) {
     const qrContainer = document.getElementById('qr-code-container');
+    if (!qrContainer) return;
     qrContainer.innerHTML = ''; // Clear previous QR code
 
     // UPI payment string format: upi://pay?pa=UPI_ID&pn=NAME&am=AMOUNT
@@ -761,23 +773,32 @@ function generateUPIQRCode(amount) {
     const payeeName = 'AndhraRuchulu';
     const upiString = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&tn=Order%20Payment`;
 
-    // Generate QR code with the UPI string
-    new QRCode(qrContainer, {
-        text: upiString,
-        width: 230,
-        height: 230,
-        colorDark: '#000000',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.H
-    });
+    if (typeof QRCode !== 'undefined') {
+        new QRCode(qrContainer, {
+            text: upiString,
+            width: 230,
+            height: 230,
+            colorDark: '#000000',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    } else {
+        const qrImage = document.createElement('img');
+        qrImage.alt = 'UPI QR Code';
+        qrImage.src = `https://chart.googleapis.com/chart?chs=230x230&cht=qr&chl=${encodeURIComponent(upiString)}`;
+        qrImage.style.maxWidth = '100%';
+        qrImage.style.height = 'auto';
+        qrImage.onerror = () => {
+            qrContainer.innerHTML = `<p style="color:#333;padding:10px;">Scan this UPI ID in your phone app:<br><strong>${upiId}</strong></p>`;
+        };
+        qrContainer.appendChild(qrImage);
+    }
 }
 
-function copyUPIId() {
+function copyUPIId(event) {
     const upiId = document.getElementById('upi-id-text').textContent;
     
-    // Copy to clipboard
     navigator.clipboard.writeText(upiId).then(() => {
-        // Show success message
         const btn = event.target;
         const originalText = btn.textContent;
         btn.textContent = '✅ Copied!';
@@ -888,19 +909,31 @@ function checkLogin() {
 
     if (logged) {
         const user = JSON.parse(localStorage.getItem("user")) || {};
-        welcomeSpan.textContent = `Welcome, ${user.name || "Guest"}`;
+        if (welcomeSpan) {
+            welcomeSpan.textContent = `Welcome, ${user.name || "Guest"}`;
+        }
 
-        // replace auth buttons with a logout link (and admin dashboard link)
         if (headerRight) {
-            let links = `
-                <span id="welcome-user">${welcomeSpan.textContent}</span>
-            `;
+            headerRight.innerHTML = '';
             if (user.isAdmin) {
-                links += `<a href="admin.html" class="auth-btn">Admin</a>`;
+                const adminLink = document.createElement('a');
+                adminLink.href = 'admin.html';
+                adminLink.className = 'auth-btn';
+                adminLink.textContent = 'Admin';
+                headerRight.appendChild(adminLink);
             }
-            links += `<a href="#" class="auth-btn" onclick="logout()" data-i18n="logout">Logout</a>`;
-            headerRight.innerHTML = links;
-            // re-run translations on newly injected elements
+
+            const logoutLink = document.createElement('a');
+            logoutLink.href = '#';
+            logoutLink.className = 'auth-btn';
+            logoutLink.dataset.i18n = 'logout';
+            logoutLink.textContent = 'Logout';
+            logoutLink.addEventListener('click', event => {
+                event.preventDefault();
+                logout();
+            });
+            headerRight.appendChild(logoutLink);
+
             const lang = localStorage.getItem('lang') || 'en';
             applyTranslations(lang);
         }
@@ -913,6 +946,114 @@ function logout() {
     window.location.reload();
 }
 
+function attachIndexEventHandlers() {
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.addEventListener('keyup', searchProducts);
+    }
+
+    const categoryButtons = document.querySelectorAll('.category-filter-btn');
+    categoryButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterCategory(button.dataset.category);
+        });
+    });
+
+    const stickyCart = document.getElementById('sticky-cart');
+    if (stickyCart) {
+        stickyCart.addEventListener('click', toggleCart);
+    }
+
+    const orderWhatsAppBtn = document.getElementById('order-whatsapp-btn');
+    if (orderWhatsAppBtn) {
+        orderWhatsAppBtn.addEventListener('click', orderWhatsApp);
+    }
+
+    const payOnlineBtn = document.getElementById('pay-online-btn');
+    if (payOnlineBtn) {
+        payOnlineBtn.addEventListener('click', payOnline);
+    }
+
+    const paymentCloseBtn = document.getElementById('payment-close-btn');
+    if (paymentCloseBtn) {
+        paymentCloseBtn.addEventListener('click', closePaymentModal);
+    }
+
+    const copyUpiBtn = document.getElementById('copy-upi-btn');
+    if (copyUpiBtn) {
+        copyUpiBtn.addEventListener('click', copyUPIId);
+    }
+
+    const upiAppButtons = document.querySelectorAll('.upi-app-btn');
+    upiAppButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            openUPIApp(button.dataset.app);
+        });
+    });
+
+    const confirmPaymentBtn = document.getElementById('confirm-payment-btn');
+    if (confirmPaymentBtn) {
+        confirmPaymentBtn.addEventListener('click', confirmPaymentAndOrder);
+    }
+
+    const cancelPaymentBtn = document.getElementById('cancel-payment-btn');
+    if (cancelPaymentBtn) {
+        cancelPaymentBtn.addEventListener('click', closePaymentModal);
+    }
+
+    const productContainer = document.getElementById('product-container');
+    if (productContainer) {
+        productContainer.addEventListener('click', event => {
+            const button = event.target.closest('.add-to-cart-btn');
+            if (!button) return;
+            const productId = parseInt(button.dataset.productId, 10);
+            if (!isNaN(productId)) addToCart(productId);
+        });
+    }
+
+    const cartItems = document.getElementById('cart-items');
+    if (cartItems) {
+        cartItems.addEventListener('click', event => {
+            const qtyButton = event.target.closest('.change-qty-btn');
+            if (qtyButton) {
+                const listItem = qtyButton.closest('.cart-item');
+                if (!listItem) return;
+                const productId = parseInt(listItem.dataset.productId, 10);
+                const option = decodeURIComponent(listItem.dataset.option || '');
+                const change = parseInt(qtyButton.dataset.change, 10);
+                if (!isNaN(productId) && !isNaN(change)) {
+                    changeQty(productId, option, change);
+                }
+                return;
+            }
+
+            const removeButton = event.target.closest('.remove-item-btn');
+            if (removeButton) {
+                const listItem = removeButton.closest('.cart-item');
+                if (!listItem) return;
+                const productId = parseInt(listItem.dataset.productId, 10);
+                const option = decodeURIComponent(listItem.dataset.option || '');
+                if (!isNaN(productId)) {
+                    removeItem(productId, option);
+                }
+            }
+        });
+    }
+
+    const logoutLink = document.getElementById('logout-link');
+    if (logoutLink) {
+        logoutLink.addEventListener('click', event => {
+            event.preventDefault();
+            logout();
+        });
+    }
+
+    const languageSelect = document.getElementById('language-select');
+    if (languageSelect) {
+        languageSelect.addEventListener('change', event => changeLanguage(event.target.value));
+    }
+}
+
 // ================= PAGE LOAD =================
 
 window.onload = function () {
@@ -921,6 +1062,8 @@ window.onload = function () {
     applyTranslations(lang);
 
     checkLogin();
+    attachIndexEventHandlers();
+
     // only initialize product/gallery if those containers exist on this page
     if (document.getElementById("product-container")) {
         displayProducts(products);
@@ -963,7 +1106,7 @@ const allImagePaths = [
     "images/laddus/til-laddu.jpg",
     "images/laddus/ragi-laddu.jpg",
     "images/laddus/puffed-rice-laddu.jpg",
-    "images/laddus/palli-laddu.jpg",
+    "images/laddus/peanut -laddu.jpg",
     "images/laddus/millets-laddu.jpg",
     "images/laddus/groundnut-laddu.jpg",
     "images/laddus/boondi-laddu.jpg",

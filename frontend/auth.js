@@ -44,8 +44,7 @@ async function register() {
 
 async function login() {
     const identifier = document.getElementById("login-identifier").value.trim();
-    const location = document.getElementById("login-location").value.trim();
-    const password = document.getElementById("login-password").value;
+    const password = document.getElementById("login-password").value.trim();
 
     if (!identifier || !password) {
         alert("Please enter both email/phone and password");
@@ -53,34 +52,42 @@ async function login() {
     }
 
     try {
-        const payload = { identifier, password };
-        if (location) payload.location = location;
         const host = window.location.hostname || 'localhost';
         const apiUrl = `http://${host}:5000/api/users/login`;
-        const res = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+        
+        console.log('Attempting login with URL:', apiUrl);
+        
+        const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ identifier, password })
         });
-        if (res.ok) {
-            const data = await res.json();
-            localStorage.setItem('token', data.token);
-            localStorage.setItem('user', JSON.stringify(data));
-            localStorage.setItem('loggedIn', 'true');
-            alert(typeof t === 'function' ? t('loginSuccess') : "Login Successful!");
-            // redirect to admin page if admin
-            if (data.isAdmin) {
-                window.location.href = 'admin.html';
-            } else {
-                window.location.href = 'index.html';
-            }
+
+        const data = await response.json();
+        console.log('Login response status:', response.status);
+        console.log('Login response data:', data);
+
+        if (response.ok && data.token) {
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("userName", data.name);
+            localStorage.setItem("userEmail", data.email);
+            localStorage.setItem("isAdmin", data.isAdmin);
+            localStorage.setItem("loggedIn", "true");
+            localStorage.setItem("user", JSON.stringify({
+                name: data.name,
+                email: data.email,
+                isAdmin: data.isAdmin
+            }));
+
+            alert("Login Successful!");
+            window.location.href = data.isAdmin ? "admin.html" : "index.html";
         } else {
-            const err = await res.json();
-            alert('Login failed: ' + (err.message || 'Invalid credentials. Please check your email/phone and password.'));
+            console.error("Login failed:", data.message || "Unknown error");
+            alert(data.message || "Login failed. Please check your credentials.");
         }
-    } catch (e) {
-        console.error('Login error:', e);
-        alert('Login error: Connection failed. Please try again.');
+    } catch (error) {
+        console.error("Login error:", error);
+        alert("Login error: " + error.message + "\n\nMake sure the backend server is running on http://" + window.location.hostname + ":5000");
     }
 }
 
@@ -142,3 +149,17 @@ async function resetPassword() {
         alert('Error resetting password');
     }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const loginBtn = document.getElementById('login-button');
+    if (loginBtn) loginBtn.addEventListener('click', login);
+
+    const registerBtn = document.getElementById('register-button');
+    if (registerBtn) registerBtn.addEventListener('click', register);
+
+    const forgotBtn = document.getElementById('forgot-button');
+    if (forgotBtn) forgotBtn.addEventListener('click', forgotPassword);
+
+    const resetBtn = document.getElementById('reset-button');
+    if (resetBtn) resetBtn.addEventListener('click', resetPassword);
+});

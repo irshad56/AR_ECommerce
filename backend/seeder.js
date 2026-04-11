@@ -16,6 +16,11 @@ async function seed() {
     console.log('Cleared products collection.');
 
     const products = require('./data/products');
+    // Add default price as the minimum price from prices object
+    products.forEach(p => {
+        const prices = Object.values(p.prices);
+        p.price = Math.min(...prices);
+    });
     const inserted = await Product.insertMany(products);
     console.log(`Inserted ${inserted.length} products.`);
 

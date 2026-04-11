@@ -3,7 +3,6 @@
 <head>
     <title>Login - Andhra Ruchulu</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
 </head>
 <body>
 
@@ -14,7 +13,7 @@
         <p id="site-tagline" data-i18n="siteTagline">Authentic Homemade Andhra Foods</p>
     </div>
     <div class="header-right">
-        <select onchange="changeLanguage(this.value)" class="language-select" id="language-select">
+        <select class="language-select" id="language-select">
             <option value="en">English</option>
             <option value="te">తెలుగు</option>
             <option value="kn">ಕನ್ನಡ</option>
@@ -39,7 +38,7 @@
     <input type="password" id="login-password" 
         placeholder="Password" data-i18n-placeholder="password">
 
-    <button onclick="login()" data-i18n="loginBtn">Login</button>
+    <button id="login-button" data-i18n="loginBtn">Login</button>
     <p><a href="forgot.html">Forgot password?</a></p>
 
     <p><span data-i18n="dontHaveAccount">Don't have account?</span> 

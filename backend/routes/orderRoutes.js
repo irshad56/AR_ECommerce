@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Order = require("../models/Order");
+const Product = require("../models/Product");
 const { protect } = require("../middleware/authMiddleware");
 
 // in-memory fallback when DB is unavailable
@@ -24,7 +25,17 @@ router.post("/", protect, async (req, res) => {
         return res.status(201).json(order);
     }
 
-    const totalPrice = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    // Calculate total price securely from database
+    let totalPrice = 0;
+    for (const item of items) {
+        const productId = item._id || item.product;
+        const product = await Product.findById(productId);
+        if (!product) {
+            return res.status(400).json({ message: `Product ${productId} not found` });
+        }
+        const price = item.selectedPrice || item.price || product.price;
+        totalPrice += price * item.quantity;
+    }
 
     const order = new Order({
         user: req.user._id,

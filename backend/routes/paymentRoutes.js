@@ -6,134 +6,83 @@ const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-// Initialize Razorpay
+// Initialize Razorpay with credentials from .env
 const razorpay = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID,
     key_secret: process.env.RAZORPAY_KEY_SECRET
 });
 
-// Create Razorpay order
+// @desc    Create Razorpay order
+// @route   POST /api/payment/create-order
 router.post("/create-order", protect, async (req, res) => {
     try {
         const { orderId } = req.body;
-
-        // Find the order
         const order = await Order.findById(orderId);
         
-        if (!order) {
-            return res.status(404).json({ message: "Order not found" });
-        }
+        if (!order) return res.status(404).json({ message: "Order not found" });
 
-        // Check if user owns this order
+        // Security: Check if user owns this order
         if (order.user.toString() !== req.user._id.toString()) {
             return res.status(403).json({ message: "Not authorized" });
         }
 
-        // Check if payment already completed
         if (order.paymentStatus === "completed") {
             return res.status(400).json({ message: "Payment already completed" });
         }
 
-        // Create Razorpay order
-        const razorpayOrder = await razorpay.orders.create({
-            amount: Math.round(order.totalPrice * 100), // Convert to paise
+        const options = {
+            amount: Math.round(order.totalPrice * 100), // Razorpay expects paise
             currency: "INR",
-            receipt: `order_${orderId}`,
-            payment_capture: 1 // Auto-capture payment
-        });
+            receipt: `receipt_${order._id}`,
+        };
 
-        // Update order with Razorpay order ID
+        const razorpayOrder = await razorpay.orders.create(options);
+
+        // Update local order with Razorpay ID
         order.razorpayOrderId = razorpayOrder.id;
-        order.paymentStatus = "pending";
         await order.save();
 
         res.json({
-            orderId: razorpayOrder.id,
+            id: razorpayOrder.id,
             amount: razorpayOrder.amount,
             currency: razorpayOrder.currency,
-            key: process.env.RAZORPAY_KEY_ID
+            key: process.env.RAZORPAY_KEY_ID // Send key to frontend for checkout
         });
     } catch (error) {
-        console.error("Payment creation error:", error);
-        res.status(500).json({ message: "Failed to create payment", error: error.message });
+        console.error("Razorpay Order Error:", error);
+        res.status(500).json({ message: "Payment initialization failed" });
     }
 });
 
-// Verify payment signature
+// @desc    Verify Razorpay signature
+// @route   POST /api/payment/verify-payment
 router.post("/verify-payment", protect, async (req, res) => {
     try {
-        const { orderId, razorpayPaymentId, razorpaySignature } = req.body;
+        const { razorpay_order_id, razorpay_payment_id, razorpay_signature, orderId } = req.body;
 
-        // Find the order
-        const order = await Order.findById(orderId);
-        
-        if (!order) {
-            return res.status(404).json({ message: "Order not found" });
-        }
-
-        // Check if user owns this order
-        if (order.user.toString() !== req.user._id.toString()) {
-            return res.status(403).json({ message: "Not authorized" });
-        }
-
-        // Verify signature
-        const body = order.razorpayOrderId + "|" + razorpayPaymentId;
-        const expectedSignature = crypto
+        const generated_signature = crypto
             .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
-            .update(body.toString())
+            .update(razorpay_order_id + "|" + razorpay_payment_id)
             .digest("hex");
 
-        if (expectedSignature !== razorpaySignature) {
-            return res.status(400).json({ message: "Payment verification failed" });
+        if (generated_signature !== razorpay_signature) {
+            return res.status(400).json({ message: "Invalid payment signature" });
         }
 
-        // Update order with payment details
-        order.paymentId = razorpayPaymentId;
-        order.razorpaySignature = razorpaySignature;
-        order.paymentStatus = "completed";
-        order.status = "processing"; // Move to processing after payment
-        await order.save();
-
-        res.json({
-            message: "Payment verified successfully",
-            order: order,
-            paymentStatus: "success"
-        });
-    } catch (error) {
-        console.error("Payment verification error:", error);
-        res.status(500).json({ message: "Failed to verify payment", error: error.message });
-    }
-});
-
-// Handle payment failure
-router.post("/payment-failed", protect, async (req, res) => {
-    try {
-        const { orderId } = req.body;
-
+        // Update Order in DB
         const order = await Order.findById(orderId);
-        
-        if (!order) {
-            return res.status(404).json({ message: "Order not found" });
+        if (order) {
+            order.paymentStatus = "completed";
+            order.status = "processing";
+            order.paymentId = razorpay_payment_id;
+            await order.save();
+            res.json({ success: true, message: "Payment verified successfully" });
+        } else {
+            res.status(404).json({ message: "Order record not found" });
         }
-
-        if (order.user.toString() !== req.user._id.toString()) {
-            return res.status(403).json({ message: "Not authorized" });
-        }
-
-        order.paymentStatus = "failed";
-        order.status = "cancelled";
-        await order.save();
-
-        res.json({ message: "Order cancelled", order: order });
     } catch (error) {
-        console.error("Payment failure handling error:", error);
-        res.status(500).json({ message: "Failed to handle payment failure", error: error.message });
+        res.status(500).json({ message: "Verification failed", error: error.message });
     }
-});
-
-// Get Razorpay key (for frontend)
-router.get("/get-key", (req, res) => {
-    res.json({ key: process.env.RAZORPAY_KEY_ID });
 });
 
 module.exports = router;
