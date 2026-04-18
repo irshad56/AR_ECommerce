@@ -12,7 +12,23 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 const app = express();
 
 // --- PHASE 1: SECURITY MIDDLEWARE ---
-app.use(helmet()); 
+app.use(helmet({
+    contentSecurityPolicy: {
+        directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'", 'https://checkout.razorpay.com', 'https://cdn.razorpay.com'],
+            scriptSrcElem: ["'self'", 'https://checkout.razorpay.com', 'https://cdn.razorpay.com'],
+            styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+            styleSrcElem: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+            fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+            imgSrc: ["'self'", 'data:'],
+            connectSrc: ["'self'", 'https://checkout.razorpay.com', 'http://localhost:5000', 'https://api.razorpay.com'],
+            frameSrc: ["'self'", 'https://checkout.razorpay.com', 'https://api.razorpay.com'],
+            frameSrcElem: ["'self'", 'https://checkout.razorpay.com', 'https://api.razorpay.com'],
+            objectSrc: ["'none'"],
+        },
+    },
+}));
 app.use(express.json()); 
 
 // Rate Limiting

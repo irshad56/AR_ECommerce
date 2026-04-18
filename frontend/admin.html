@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Admin Dashboard - Andhra Ruchulu</title>
+    <title>Admin Dashboard - RK Andhra Ruchulu</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -18,27 +18,82 @@
     </div>
 </header>
 
+<section class="admin-summary">
+    <div class="summary-card">
+        <h3>Total Orders</h3>
+        <p id="summary-orders">0</p>
+    </div>
+    <div class="summary-card">
+        <h3>Paid Orders</h3>
+        <p id="summary-paid">0</p>
+    </div>
+    <div class="summary-card">
+        <h3>Pending Payment</h3>
+        <p id="summary-unpaid">0</p>
+    </div>
+    <div class="summary-card">
+        <h3>Total Products</h3>
+        <p id="summary-products">0</p>
+    </div>
+</section>
+
 <section class="admin-section">
     <h2>Orders</h2>
     <table id="orders-table">
         <thead>
-            <tr><th>ID</th><th>User</th><th>Total</th><th>Status</th><th>Action</th></tr>
+            <tr><th>ID</th><th>User</th><th>Total</th><th>Payment</th><th>Status</th><th>Action</th></tr>
         </thead>
         <tbody></tbody>
     </table>
 </section>
 
 <section class="admin-section">
-    <h2>Products</h2>
+    <div class="section-header">
+        <h2>Products</h2>
+        <button id="toggle-add-product" type="button" class="auth-btn">Add New Product</button>
+    </div>
+    <form id="add-product-form" class="add-product-form hidden">
+        <div>
+            <label for="new-product-name">Name</label>
+            <input id="new-product-name" name="name" placeholder="Product name" required>
+        </div>
+        <div>
+            <label for="new-product-category">Category</label>
+            <input id="new-product-category" name="category" placeholder="Category" required>
+        </div>
+        <div>
+            <label for="new-product-price">Base Price</label>
+            <input id="new-product-price" name="price" type="number" min="0" placeholder="Price" required>
+        </div>
+        <div>
+            <label for="new-product-quantity">Stock Quantity</label>
+            <input id="new-product-quantity" name="quantity" type="number" min="0" placeholder="Quantity" required>
+        </div>
+        <div>
+            <label for="new-product-image">Image URL</label>
+            <input id="new-product-image" name="image" placeholder="https://...jpg">
+        </div>
+        <div class="preview-box full-width">
+            <span>Image Preview</span>
+            <img id="new-product-preview" class="image-preview hidden" src="" alt="Product preview">
+        </div>
+        <div class="full-width">
+            <label for="new-product-description">Description</label>
+            <textarea id="new-product-description" name="description" placeholder="Short description"></textarea>
+        </div>
+        <div class="full-width actions-row">
+            <button type="submit" class="auth-btn">Create Product</button>
+            <button type="button" id="cancel-add-product" class="secondary-btn">Cancel</button>
+        </div>
+    </form>
     <table id="products-table">
         <thead>
-            <tr><th>ID</th><th>Name</th><th>Category</th><th>Price / Prices</th><th>Action</th></tr>
+            <tr><th>ID</th><th>Image</th><th>Name</th><th>Category</th><th>Price / Prices</th><th>Stock</th><th>Action</th></tr>
         </thead>
         <tbody></tbody>
     </table>
 </section>
 
-<script src="script.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

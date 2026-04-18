@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 const cartItemSchema = mongoose.Schema({
-    product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
+    product: { type: mongoose.Schema.Types.Mixed, required: true },
     quantity: { type: Number, required: true, default: 1 },
     selectedPrice: { type: Number, required: true }, // Price at time of adding to cart
     variant: { type: String } // e.g., "500g" or "1kg"

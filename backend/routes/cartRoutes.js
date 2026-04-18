@@ -18,12 +18,13 @@ router.get('/', protect, async (req, res) => {
             return res.json(cart || { user: req.user._id, items: [] });
         }
 
-        let cart = await Cart.findOne({ user: req.user._id }).populate('items.product');
+        let cart = await Cart.findOne({ user: req.user._id });
         if (!cart) {
             cart = await Cart.create({ user: req.user._id, items: [] });
         }
         res.json(cart);
     } catch (error) {
+        console.error('Cart fetch error:', error);
         res.status(500).json({ message: "Error fetching cart" });
     }
 });
@@ -58,6 +59,7 @@ router.put('/', protect, async (req, res) => {
         }
         res.json(cart);
     } catch (error) {
+        console.error('Cart update error:', error);
         res.status(500).json({ message: "Error updating cart" });
     }
 });

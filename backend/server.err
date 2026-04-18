@@ -1,0 +1,430 @@
+Cart update error: ValidationError: Cart validation failed: items.0.product: Cast to ObjectId failed for value "3" (type number) at path "product" because of "BSONError", items.0.selectedPrice: Path `selectedPrice` is required.
+    at Document.invalidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3405:32)
+    at Subdocument.invalidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:231:12)
+    at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1516:12)
+    at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+    at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+    at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+    at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+    at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+    at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+    at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+  errors: {
+    'items.0.product': CastError: Cast to ObjectId failed for value "3" (type number) at path "product" because of "BSONError"
+        at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+        at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+        at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+        at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+        at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+        at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+      stringValue: '"3"',
+      messageFormat: undefined,
+      kind: 'ObjectId',
+      value: 3,
+      path: 'product',
+      reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+          at new ObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\bson\lib\bson.cjs:2636:23)
+          at castObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast\objectid.js:25:12)
+          at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:251:12)
+          at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+          at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+          at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+          at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+          at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17),
+      valueType: 'number'
+    },
+    'items.0.selectedPrice': ValidatorError: Path `selectedPrice` is required.
+        at SchemaNumber.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1425:13)
+        at validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:24)
+        at EmbeddedDocument.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3115:21)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async Promise.all (index 0)
+        at async SchemaDocumentArray.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:269:3)
+        at async validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:7)
+        at async Promise.all (index 1)
+        at async model.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3118:3)
+        at async model.validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:2687:5) {
+      properties: [Object],
+      kind: 'required',
+      path: 'selectedPrice',
+      value: undefined,
+      reason: undefined,
+      Symbol(mongoose#validatorError): true
+    }
+  },
+  _message: 'Cart validation failed'
+}
+Cart update error: ValidationError: Cart validation failed: items.0.product: Cast to ObjectId failed for value "3" (type number) at path "product" because of "BSONError", items.1.product: Cast to ObjectId failed for value "4" (type number) at path "product" because of "BSONError", items.0.selectedPrice: Path `selectedPrice` is required., items.1.selectedPrice: Path `selectedPrice` is required.
+    at Document.invalidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3405:32)
+    at Subdocument.invalidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:231:12)
+    at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1516:12)
+    at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+    at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+    at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+    at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+    at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+    at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+    at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+  errors: {
+    'items.0.product': CastError: Cast to ObjectId failed for value "3" (type number) at path "product" because of "BSONError"
+        at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+        at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+        at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+        at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+        at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+        at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+      stringValue: '"3"',
+      messageFormat: undefined,
+      kind: 'ObjectId',
+      value: 3,
+      path: 'product',
+      reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+          at new ObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\bson\lib\bson.cjs:2636:23)
+          at castObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast\objectid.js:25:12)
+          at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:251:12)
+          at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+          at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+          at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+          at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+          at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17),
+      valueType: 'number'
+    },
+    'items.1.product': CastError: Cast to ObjectId failed for value "4" (type number) at path "product" because of "BSONError"
+        at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+        at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+        at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+        at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+        at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+        at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+      stringValue: '"4"',
+      messageFormat: undefined,
+      kind: 'ObjectId',
+      value: 4,
+      path: 'product',
+      reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+          at new ObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\bson\lib\bson.cjs:2636:23)
+          at castObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast\objectid.js:25:12)
+          at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:251:12)
+          at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+          at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+          at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+          at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+          at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17),
+      valueType: 'number'
+    },
+    'items.0.selectedPrice': ValidatorError: Path `selectedPrice` is required.
+        at SchemaNumber.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1425:13)
+        at validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:24)
+        at EmbeddedDocument.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3115:21)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async Promise.all (index 0)
+        at async SchemaDocumentArray.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:269:3)
+        at async validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:7)
+        at async Promise.all (index 1)
+        at async model.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3118:3)
+        at async model.validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:2687:5) {
+      properties: [Object],
+      kind: 'required',
+      path: 'selectedPrice',
+      value: undefined,
+      reason: undefined,
+      Symbol(mongoose#validatorError): true
+    },
+    'items.1.selectedPrice': ValidatorError: Path `selectedPrice` is required.
+        at SchemaNumber.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1425:13)
+        at validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:24)
+        at EmbeddedDocument.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3115:21)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async Promise.all (index 1)
+        at async SchemaDocumentArray.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:269:3)
+        at async validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:7)
+        at async Promise.all (index 1)
+        at async model.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3118:3)
+        at async model.validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:2687:5) {
+      properties: [Object],
+      kind: 'required',
+      path: 'selectedPrice',
+      value: undefined,
+      reason: undefined,
+      Symbol(mongoose#validatorError): true
+    }
+  },
+  _message: 'Cart validation failed'
+}
+CastError: Cast to ObjectId failed for value "3" (type number) at path "_id" for model "Product"
+    at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+    at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+    at SchemaType.castForQuery (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1706:17)
+    at cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast.js:386:32)
+    at Query.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:5088:12)
+    at Query._castConditions (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:2376:10)
+    at model.Query._findOne (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:2716:8)
+    at model.Query.exec (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:4687:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async C:\Users\Sathish\OneDrive\문서\Website\backend\routes\orderRoutes.js:36:25
+Cart update error: ValidationError: Cart validation failed: items.0.product: Cast to ObjectId failed for value "3" (type number) at path "product" because of "BSONError", items.0.selectedPrice: Path `selectedPrice` is required.
+    at Document.invalidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3405:32)
+    at Subdocument.invalidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:231:12)
+    at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1516:12)
+    at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+    at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+    at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+    at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+    at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+    at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+    at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+  errors: {
+    'items.0.product': CastError: Cast to ObjectId failed for value "3" (type number) at path "product" because of "BSONError"
+        at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+        at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+        at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+        at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+        at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+        at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+      stringValue: '"3"',
+      messageFormat: undefined,
+      kind: 'ObjectId',
+      value: 3,
+      path: 'product',
+      reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+          at new ObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\bson\lib\bson.cjs:2636:23)
+          at castObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast\objectid.js:25:12)
+          at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:251:12)
+          at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+          at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+          at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+          at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+          at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17),
+      valueType: 'number'
+    },
+    'items.0.selectedPrice': ValidatorError: Path `selectedPrice` is required.
+        at SchemaNumber.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1425:13)
+        at validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:24)
+        at EmbeddedDocument.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3115:21)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async Promise.all (index 0)
+        at async SchemaDocumentArray.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:269:3)
+        at async validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:7)
+        at async Promise.all (index 1)
+        at async model.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3118:3)
+        at async model.validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:2687:5) {
+      properties: [Object],
+      kind: 'required',
+      path: 'selectedPrice',
+      value: undefined,
+      reason: undefined,
+      Symbol(mongoose#validatorError): true
+    }
+  },
+  _message: 'Cart validation failed'
+}
+CastError: Cast to ObjectId failed for value "3" (type number) at path "_id" for model "Product"
+    at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+    at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+    at SchemaType.castForQuery (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1706:17)
+    at cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast.js:386:32)
+    at Query.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:5088:12)
+    at Query._castConditions (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:2376:10)
+    at model.Query._findOne (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:2716:8)
+    at model.Query.exec (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:4687:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async C:\Users\Sathish\OneDrive\문서\Website\backend\routes\orderRoutes.js:36:25
+Cart update error: ValidationError: Cart validation failed: items.0.product: Cast to ObjectId failed for value "3" (type number) at path "product" because of "BSONError", items.1.product: Cast to ObjectId failed for value "4" (type number) at path "product" because of "BSONError", items.0.selectedPrice: Path `selectedPrice` is required., items.1.selectedPrice: Path `selectedPrice` is required.
+    at Document.invalidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3405:32)
+    at Subdocument.invalidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:231:12)
+    at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1516:12)
+    at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+    at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+    at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+    at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+    at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+    at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+    at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+  errors: {
+    'items.0.product': CastError: Cast to ObjectId failed for value "3" (type number) at path "product" because of "BSONError"
+        at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+        at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+        at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+        at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+        at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+        at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+      stringValue: '"3"',
+      messageFormat: undefined,
+      kind: 'ObjectId',
+      value: 3,
+      path: 'product',
+      reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+          at new ObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\bson\lib\bson.cjs:2636:23)
+          at castObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast\objectid.js:25:12)
+          at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:251:12)
+          at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+          at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+          at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+          at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+          at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17),
+      valueType: 'number'
+    },
+    'items.1.product': CastError: Cast to ObjectId failed for value "4" (type number) at path "product" because of "BSONError"
+        at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+        at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+        at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+        at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+        at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+        at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+      stringValue: '"4"',
+      messageFormat: undefined,
+      kind: 'ObjectId',
+      value: 4,
+      path: 'product',
+      reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+          at new ObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\bson\lib\bson.cjs:2636:23)
+          at castObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast\objectid.js:25:12)
+          at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:251:12)
+          at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+          at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+          at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+          at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+          at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17),
+      valueType: 'number'
+    },
+    'items.0.selectedPrice': ValidatorError: Path `selectedPrice` is required.
+        at SchemaNumber.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1425:13)
+        at validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:24)
+        at EmbeddedDocument.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3115:21)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async Promise.all (index 0)
+        at async SchemaDocumentArray.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:269:3)
+        at async validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:7)
+        at async Promise.all (index 1)
+        at async model.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3118:3)
+        at async model.validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:2687:5) {
+      properties: [Object],
+      kind: 'required',
+      path: 'selectedPrice',
+      value: undefined,
+      reason: undefined,
+      Symbol(mongoose#validatorError): true
+    },
+    'items.1.selectedPrice': ValidatorError: Path `selectedPrice` is required.
+        at SchemaNumber.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1425:13)
+        at validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:24)
+        at EmbeddedDocument.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3115:21)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async Promise.all (index 1)
+        at async SchemaDocumentArray.doValidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:269:3)
+        at async validatePath (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3169:7)
+        at async Promise.all (index 1)
+        at async model.$__validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3118:3)
+        at async model.validate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:2687:5) {
+      properties: [Object],
+      kind: 'required',
+      path: 'selectedPrice',
+      value: undefined,
+      reason: undefined,
+      Symbol(mongoose#validatorError): true
+    }
+  },
+  _message: 'Cart validation failed'
+}
+CastError: Cast to ObjectId failed for value "3" (type number) at path "_id" for model "Product"
+    at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+    at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+    at SchemaType.castForQuery (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1706:17)
+    at cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast.js:386:32)
+    at Query.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:5088:12)
+    at Query._castConditions (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:2376:10)
+    at model.Query._findOne (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:2716:8)
+    at model.Query.exec (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:4687:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async C:\Users\Sathish\OneDrive\문서\Website\backend\routes\orderRoutes.js:36:25
+Cart update error: ValidationError: Cart validation failed: items.0.product: Cast to ObjectId failed for value "5" (type number) at path "product" because of "BSONError"
+    at Document.invalidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:3405:32)
+    at Subdocument.invalidate (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:231:12)
+    at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1516:12)
+    at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+    at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+    at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+    at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+    at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+    at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+    at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+  errors: {
+    'items.0.product': CastError: Cast to ObjectId failed for value "5" (type number) at path "product" because of "BSONError"
+        at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+        at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+        at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+        at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+        at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+        at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17)
+        at SchemaDocumentArray.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:487:22)
+        at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12) {
+      stringValue: '"5"',
+      messageFormat: undefined,
+      kind: 'ObjectId',
+      value: 5,
+      path: 'product',
+      reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+          at new ObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\bson\lib\bson.cjs:2636:23)
+          at castObjectId (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast\objectid.js:25:12)
+          at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:251:12)
+          at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1476:22)
+          at EmbeddedDocument.$set (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:1170:16)
+          at EmbeddedDocument.Document (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\document.js:181:12)
+          at EmbeddedDocument.Subdocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\subdocument.js:29:12)
+          at EmbeddedDocument.ArraySubdocument [as constructor] (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\types\arraySubdocument.js:44:15)
+          at new EmbeddedDocument (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\documentArray.js:143:17),
+      valueType: 'number'
+    }
+  },
+  _message: 'Cart validation failed'
+}
+CastError: Cast to ObjectId failed for value "5" (type number) at path "_id" for model "Product"
+    at SchemaObjectId.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schema\objectId.js:253:11)
+    at SchemaType.applySetters (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1280:12)
+    at SchemaType.castForQuery (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\schemaType.js:1706:17)
+    at cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\cast.js:386:32)
+    at Query.cast (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:5088:12)
+    at Query._castConditions (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:2376:10)
+    at model.Query._findOne (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:2716:8)
+    at model.Query.exec (C:\Users\Sathish\OneDrive\문서\Website\backend\node_modules\mongoose\lib\query.js:4687:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async C:\Users\Sathish\OneDrive\문서\Website\backend\routes\orderRoutes.js:36:25

@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const orderItemSchema = mongoose.Schema({
-    product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
+    product: { type: mongoose.Schema.Types.Mixed, required: true },
     quantity: { type: Number, required: true, default: 1 },
     price: { type: Number, required: true } // store price at time of order
 });

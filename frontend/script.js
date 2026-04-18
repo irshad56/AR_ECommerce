@@ -229,7 +229,7 @@ let products = [
 
 const translations = {
     en: {
-        siteTitle: "Andhra Ruchulu",
+        siteTitle: "RK Andhra Ruchulu",
         siteTagline: "Authentic Homemade Andhra Foods",
         heroTitle: "Fresh • Homemade • Authentic",
         heroSubtitle: "Traditional Andhra Pickles, Snacks & Sweets Delivered to Your Doorstep",
@@ -238,7 +238,7 @@ const translations = {
         contactIntro: "If you have any questions or would like to place an order, please reach out to our administrator:",
         phoneLabel: "Phone:",
         emailLabel: "Email:",
-        footerContact: "Contact: +91 96769 14819 | pavannadiu320@gmail.com",
+        footerContact: "Contact: +91 96769 14819 | pavannaidu320@gmail.com",
         loginLink: "Login",
         registerLink: "Register",
         contactLink: "Contact",
@@ -282,7 +282,7 @@ const translations = {
         contactIntro: "మీకు ఎలాంటి ప్రశ్నలు ఉన్నా లేదా ఆర్డర్ పెట్టాలనుకుంటే, దయచేసి మా అడ్మిన్‌ను సంప్రదించండి:",
         phoneLabel: "ఫోన్:",
         emailLabel: "ఇమెయిల్:",
-        footerContact: "సంప్రదించండి: +91 96769 14819 | pavannadiu320@gmail.com",
+        footerContact: "సంప్రదించండి: +91 96769 14819 | pavannaidu320@gmail.com",
         loginLink: "లాగిన్",
         registerLink: "రెజిస్టర్",
         contactLink: "సంప్రదించండి",
@@ -314,7 +314,7 @@ const translations = {
         contactIntro: "ಯಾವುದೇ ಪ್ರಶ್ನೆಗಳಿದ್ದರೂ ಅಥವಾ ಆರ್ಡರ್‌ ಅನ್ನು ರಚಿಸಲು, ದಯವಿಟ್ಟು ನಮ್ಮ ಆಡ್ಮಿನ್ ಅನ್ನು ಸಂಪರ್ಕಿಸಿ:",
         phoneLabel: "ದೂರವಾಣಿ:",
         emailLabel: "ಇಮೇಲ್:",
-        footerContact: "ಸಂಪರ್ಕಿಸಿ: +91 96769 14819 | pavannadiu320@gmail.com",
+        footerContact: "ಸಂಪರ್ಕಿಸಿ: +91 96769 14819 | pavannaidu320@gmail.com",
         loginLink: "ಲಾಗಿನ್",
         registerLink: "ನೋಂದಣಿ",
         contactLink: "ಸಂಪರ್ಕಿಸಿ",
@@ -527,7 +527,7 @@ async function syncCart() {
     const token = localStorage.getItem('token');
     if (!token) return;
     try {
-        const items = cart.map(i => ({ product: i.id, quantity: i.quantity, price: i.price }));
+        const items = cart.map(i => ({ product: i.id, quantity: i.quantity, selectedPrice: i.price, variant: i.option }));
         const apiUrl = `http://${window.location.hostname}:5000/api/cart`;
         await fetch(apiUrl, {
             method: 'PUT',
@@ -692,7 +692,7 @@ function orderWhatsApp() {
 
     const user = JSON.parse(localStorage.getItem("user")) || {};
 
-    let message = "Hello Andhra Ruchulu,\n\n";
+    let message = "Hello RK Andhra Ruchulu,\n\n";
     message += "=== CUSTOMER DETAILS ===\n";
     message += `Name: ${user.name || "Guest"}\n`;
     message += `Phone: ${user.phone || "Not provided"}\n`;
@@ -720,22 +720,140 @@ function orderWhatsApp() {
 // Store current order data for payment
 let pendingOrderData = null;
 
+async function loadRazorpayScript() {
+    if (window.Razorpay) return true;
+
+    const existingScript = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]');
+    if (existingScript) {
+        if (window.Razorpay) return true;
+        const readyState = existingScript.readyState;
+        if (readyState === 'complete' || readyState === 'loaded') return true;
+
+        return new Promise(resolve => {
+            existingScript.addEventListener('load', () => resolve(true));
+            existingScript.addEventListener('error', () => resolve(false));
+        });
+    }
+
+    return new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        script.async = true;
+        script.onload = () => resolve(true);
+        script.onerror = () => resolve(false);
+        document.body.appendChild(script);
+    });
+}
+
 async function payOnline() {
     if (cart.length === 0) {
         alert('Cart is empty!');
         return;
     }
+
     const token = localStorage.getItem('token');
     if (!token) {
         alert('Please login to place an order.');
         return;
     }
 
-    // Calculate total amount
+    const loaded = await loadRazorpayScript();
+    if (!loaded || !window.Razorpay) {
+        alert('Razorpay SDK is not loaded. Please check your internet connection.');
+        return;
+    }
+
     const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-    // Show payment modal
-    showPaymentModal(totalAmount);
+    try {
+        const orderBody = {
+            items: cart.map(item => ({
+                product: item.id,
+                quantity: item.quantity,
+                price: item.price
+            })),
+            shippingAddress: {
+                address: '',
+                city: '',
+                postalCode: '',
+                country: 'India'
+            }
+        };
+
+        const createOrderResponse = await fetch('http://localhost:5000/api/orders', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(orderBody)
+        });
+        if (!createOrderResponse.ok) {
+            const errorText = await createOrderResponse.text();
+            throw new Error(errorText || 'Unable to create order');
+        }
+        const createdOrder = await createOrderResponse.json();
+
+        const paymentResponse = await fetch('http://localhost:5000/api/payment/create-order', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ orderId: createdOrder._id })
+        });
+        if (!paymentResponse.ok) {
+            const errorText = await paymentResponse.text();
+            throw new Error(errorText || 'Unable to initialize payment');
+        }
+        const paymentData = await paymentResponse.json();
+
+        const options = {
+            key: paymentData.key,
+            amount: paymentData.amount,
+            currency: paymentData.currency,
+            name: 'RK Andhra Ruchulu',
+            description: 'Food Order Payment',
+            order_id: paymentData.id,
+            handler: async function (response) {
+                const verifyResponse = await fetch('http://localhost:5000/api/payment/verify-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        orderId: createdOrder._id,
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_signature: response.razorpay_signature
+                    })
+                });
+                const verifyData = await verifyResponse.json();
+
+                if (verifyResponse.ok && verifyData.success) {
+                    localStorage.removeItem('cart');
+                    alert('Payment successful! Your order is being processed.');
+                    window.location.href = 'success.html';
+                } else {
+                    alert('Payment verification failed. Please contact support.');
+                }
+            },
+            prefill: {
+                name: localStorage.getItem('userName') || '',
+                email: localStorage.getItem('userEmail') || ''
+            },
+            theme: {
+                color: '#ff6600'
+            }
+        };
+
+        const razorpay = new window.Razorpay(options);
+        razorpay.open();
+    } catch (error) {
+        console.error('Razorpay payment error:', error);
+        alert(error.message || 'Payment failed. Please try again.');
+    }
 }
 
 function showPaymentModal(amount) {
