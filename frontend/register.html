@@ -29,15 +29,22 @@
 <div class="auth-box">
     <h2 data-i18n="createAccount">Create Account</h2>
 
-    <input type="text" id="reg-name" placeholder="Full Name" data-i18n-placeholder="fullName">
+    <input type="text" id="reg-name" placeholder="Full Name" data-i18n-placeholder="fullName"
+        spellcheck="true" required>
 
-    <input type="email" id="reg-email" placeholder="Email Address" data-i18n-placeholder="emailAddress">
+    <input type="email" id="reg-email" placeholder="Email Address" data-i18n-placeholder="emailAddress"
+        autocomplete="email" spellcheck="false" required>
 
-    <input type="tel" id="reg-phone" placeholder="Phone Number" data-i18n-placeholder="phoneNumber">
+    <input type="tel" id="reg-phone" placeholder="Phone Number" data-i18n-placeholder="phoneNumber"
+        autocomplete="tel" spellcheck="false">
 
-    <input type="text" id="reg-location" placeholder="Location (e.g., City)" data-i18n-placeholder="location">
+    <input type="text" id="reg-location" placeholder="Location (e.g., City)" data-i18n-placeholder="location"
+        spellcheck="true">
 
-    <input type="password" id="reg-password" placeholder="Password" data-i18n-placeholder="password">
+    <input type="password" id="reg-password" placeholder="Password" data-i18n-placeholder="password"
+        autocomplete="new-password" title="Min 8 chars, uppercase, lowercase, number, special char" required>
+    
+    <p style="font-size: 12px; color: #666; margin: 10px 0;">✓ Password must have: 8+ characters, uppercase, lowercase, number, special character (!@#$%^&*)</p>
 
     <button id="register-button" data-i18n="registerBtn">Register</button>
 

@@ -15,6 +15,8 @@ const orderSchema = mongoose.Schema({
     paymentId: String, // Razorpay payment ID
     razorpayOrderId: String, // Razorpay order ID
     razorpaySignature: String, // Razorpay signature for verification
+    paymentScreenshotUrl: String,
+    paymentMethod: { type: String, default: 'PhonePe / UPI' },
     shippingAddress: {
         address: String,
         city: String,

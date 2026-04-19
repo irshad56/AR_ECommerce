@@ -6,6 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Essential styles for images to actually show up */
+        .product-thumb {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            display: block;
+        }
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 2px dashed #ccc;
+        }
+        .hidden { display: none; }
+        .preview-box { padding: 10px; background: #f9f9f9; border-radius: 4px; }
+    </style>
 </head>
 <body>
 <header class="main-header">
@@ -41,7 +61,16 @@
     <h2>Orders</h2>
     <table id="orders-table">
         <thead>
-            <tr><th>ID</th><th>User</th><th>Total</th><th>Payment</th><th>Status</th><th>Action</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Details</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Proof</th>
+                <th>Action</th>
+            </tr>
         </thead>
         <tbody></tbody>
     </table>
@@ -71,7 +100,7 @@
         </div>
         <div>
             <label for="new-product-image">Image URL</label>
-            <input id="new-product-image" name="image" placeholder="https://...jpg">
+            <input id="new-product-image" name="image" placeholder="https://example.com/food.jpg">
         </div>
         <div class="preview-box full-width">
             <span>Image Preview</span>
@@ -88,7 +117,15 @@
     </form>
     <table id="products-table">
         <thead>
-            <tr><th>ID</th><th>Image</th><th>Name</th><th>Category</th><th>Price / Prices</th><th>Stock</th><th>Action</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Base Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+            </tr>
         </thead>
         <tbody></tbody>
     </table>

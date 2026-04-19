@@ -99,11 +99,7 @@
 
     <div class="cart-buttons">
         <button id="order-whatsapp-btn" class="whatsapp-btn">
-            Order on WhatsApp
-        </button>
-
-        <button id="pay-online-btn" class="payment-btn">
-            Pay Online
+            Send Order on WhatsApp
         </button>
     </div>
 
@@ -114,21 +110,24 @@
     <div class="payment-modal-content">
 <span class="close-btn" id="payment-close-btn">&times;</span>
         
-        <h2>Payment Options</h2>
-        <p class="payment-subtitle">Choose your preferred payment method</p>
+        <h2>PhonePe Payment Proof</h2>
+        <p class="payment-subtitle">Scan the QR code, pay using PhonePe, upload your screenshot, then send the order on WhatsApp.</p>
 
-        <!-- UPI Payment Section -->
         <div class="payment-method">
-            <h3>📱 UPI Payment</h3>
+            <h3>📱 PhonePe / UPI Payment</h3>
             
             <div class="upi-container">
                 <!-- QR Code Section -->
                 <div class="qr-section">
                     <h4>Scan QR Code</h4>
-                    <div id="qr-code-container" class="qr-code-container">
-                        <!-- QR code will be generated here -->
+                    <div id="phonepe-qr-image-container" class="phonepe-qr-image-container">
+                        <img id="phonepe-qr-image" class="phonepe-qr-image" src="images/phonepe-qr.png" alt="PhonePe QR Code">
+                        <p class="phonepe-qr-image-caption">PhonePe QR for brand/reference only</p>
                     </div>
-                    <p class="qr-info">Scan with any UPI app</p>
+                    <div id="qr-code-container" class="qr-code-container">
+                        <!-- Amount-encoded UPI QR code generated here -->
+                    </div>
+                    <p id="qr-instructions" class="qr-info">Scan the generated QR code below to autofill the amount in PhonePe.</p>
                 </div>
 
                 <!-- UPI ID Section -->
@@ -160,16 +159,22 @@
             <div class="payment-instructions">
                 <h4>Instructions:</h4>
                 <ol>
-                    <li>Scan the QR code with any UPI app or copy the UPI ID</li>
-                    <li>Enter the amount: <strong id="payment-amount">₹0</strong></li>
-                    <li>Complete the payment</li>
-                    <li>Your order will be confirmed after payment</li>
+                    <li>Scan the QR code or copy the UPI ID</li>
+                    <li>Pay the amount shown: <strong id="payment-amount">₹0</strong></li>
+                    <li>Upload your payment screenshot proof below</li>
+                    <li>Click Send WhatsApp Order to confirm and notify admin</li>
                 </ol>
+            </div>
+
+            <div class="payment-screenshot-section">
+                <h4>Upload Payment Screenshot</h4>
+                <input type="file" id="payment-screenshot" accept="image/*" />
+                <p class="screenshot-note">Upload the exact PhonePe/UPI screenshot used for payment.</p>
             </div>
         </div>
 
         <div class="payment-footer">
-            <button class="confirm-btn" id="confirm-payment-btn">✅ Payment Completed</button>
+            <button class="confirm-btn" id="confirm-payment-btn">✅ Send WhatsApp Order</button>
             <button class="cancel-btn" id="cancel-payment-btn">Cancel</button>
         </div>
     </div>
@@ -200,8 +205,9 @@
 
 
 <!-- ================= SCRIPTS ================= -->
+<!-- QR Code Library for UPI payment links -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="script.js"></script>
-<script src="https://checkout.razorpay.com/v1/checkout.js" crossorigin="anonymous"></script>
 
 
 </body>

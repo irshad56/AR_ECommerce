@@ -1,3 +1,14 @@
+// ============ SECURITY: PASSWORD STRENGTH VALIDATION ============
+function getPasswordStrengthErrors(password) {
+    const errors = [];
+    if (password.length < 8) errors.push('Min 8 characters');
+    if (!/[A-Z]/.test(password)) errors.push('Uppercase letter required');
+    if (!/[a-z]/.test(password)) errors.push('Lowercase letter required');
+    if (!/[0-9]/.test(password)) errors.push('Number required');
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) errors.push('Special character required');
+    return errors;
+}
+
 // ================= REGISTER =================
 
 async function register() {
@@ -7,13 +18,23 @@ async function register() {
     const location = document.getElementById("reg-location").value.trim();
     const password = document.getElementById("reg-password").value.trim();
 
+    // Input validation
     if (!name || !email || !password) {
-        alert(typeof t === 'function' ? t('fillAllFields') : "Please fill all fields");
+        alert("Please fill all required fields");
         return;
     }
 
-    if (password.length < 6) {
-        alert("Password must be at least 6 characters long");
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert("Invalid email format");
+        return;
+    }
+
+    // Validate password strength
+    const passwordErrors = getPasswordStrengthErrors(password);
+    if (passwordErrors.length > 0) {
+        alert("Password requirements not met:\n• " + passwordErrors.join("\n• "));
         return;
     }
 
@@ -25,13 +46,17 @@ async function register() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, phone, location, password })
         });
+        const data = await res.json();
+        
         if (res.ok) {
-            const data = await res.json();
-            alert(typeof t === 'function' ? t('regSuccess') : "Registration Successful! You can now login.");
+            alert("Registration Successful! You can now login.");
             window.location.href = "login.html";
         } else {
-            const err = await res.json();
-            alert(err.message || 'Registration failed');
+            alert(data.message || 'Registration failed');
+            // Show password requirements if registration fails
+            if (data.requirements) {
+                alert("Password requirements:\n• " + data.requirements.join("\n• "));
+            }
         }
     } catch (e) {
         console.error('Registration error:', e);
@@ -76,6 +101,8 @@ async function login() {
             localStorage.setItem("user", JSON.stringify({
                 name: data.name,
                 email: data.email,
+                phone: data.phone || '',
+                location: data.location || '',
                 isAdmin: data.isAdmin
             }));
 

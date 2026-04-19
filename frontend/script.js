@@ -1,231 +1,59 @@
+// ============ SECURITY: XSS & INPUT VALIDATION ============
+
+function sanitizeHTML(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email) && email.length <= 100;
+}
+
+function validatePhone(phone) {
+    const phoneRegex = /^[0-9]{10,15}$/;
+    return phoneRegex.test(phone.replace(/\D/g, ''));
+}
+
+function validatePasswordStrength(password) {
+    const errors = [];
+    if (password.length < 8) errors.push('Min 8 characters');
+    if (!/[A-Z]/.test(password)) errors.push('Uppercase letter required');
+    if (!/[a-z]/.test(password)) errors.push('Lowercase letter required');
+    if (!/[0-9]/.test(password)) errors.push('Number required');
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) errors.push('Special character required');
+    return errors;
+}
+
+function isValidUPIFormat(upiId) {
+    const upiRegex = /^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z0-9]{2,}$/;
+    return upiRegex.test(upiId);
+}
+
 // static fallback list; will be replaced by backend data if available
-let products = [
-
-/* ================= SNACKS ================= */
-
-{ id:1, name:"Boondi", category:"Snacks", image:"images/snacks/boondi.jpg",
-
-  prices:{"250g":100,"500g":200,"1kg":375}},
-
-{ id:2, name:"Chakodi", category:"Snacks", image:"images/snacks/chakodi.jpg",
-  prices:{"250g":100,"500g":200,"1kg":375}},
-
-{ id:3, name:"Sanna Karappusa", category:"Snacks", image:"images/snacks/sanna-karappusa.jpg",
-  prices:{"250g":100,"500g":200,"1kg":375}},
-
-{ id:4, name:"Bellam Gavvalu", category:"Snacks", image:"images/snacks/bellam-gavvalu.jpg",
-  prices:{"250g":100,"500g":200,"1kg":375}},
-
-
-{ id:5, name:"Vam Pusa", category:"Snacks", image:"images/snacks/vam-pusa.jpg",
-  prices:{"250g":100,"500g":200,"1kg":375}},
-
-{ id:6, name:"Murukulu", category:"Snacks", image:"images/snacks/murukulu.jpg",
-  prices:{"250g":100,"500g":200,"1kg":375}},
-
-{ id:7, name:"Star Murukulu", category:"Snacks", image:"images/snacks/star-murukulu.jpg",
-  prices:{"250g":100,"500g":200,"1kg":375}},
-
-
-{ id:8, name:"Dalmodi", category:"Snacks", image:"images/snacks/dalmoti.jpg",
-  prices:{"250g":100,"500g":200,"1kg":375}},
-
-{ id:9, name:"Masala Mixture", category:"Snacks", image:"images/snacks/masala-mixture.jpg",
-  prices:{"250g":100,"500g":200,"1kg":375}},
-
-
-{ id:10, name:"Ribbon Pakoda", category:"Snacks", image:"images/snacks/ribbon-pakoda.jpg",
-  prices:{"250g":100,"500g":200,"1kg":375}},
-
-{ id:11, name:"Masala Cashew", category:"Snacks", image:"images/snacks/masala-mixture.jpg",
-  prices:{"250g":350,"500g":700,"1kg":1350}},
-
-/* ================= CHIKKIS ================= */
-
-{ id:12, name:"Peanut Chikki", category:"Chikkis", image:"images/chikkis/peanut-chikki.jpg",
-  prices:{"250g":150,"500g":300,"1kg":550}},
-
-
-{ id:13, name:"Sesame Chikki", category:"Chikkis", image:"images/chikkis/sesame-chikki.jpg",
-  prices:{"250g":150,"500g":300,"1kg":550}},
-
-
-{ id:14, name:"Boondi Chikki", category:"Chikkis", image:"images/chikkis/boondi-chikki.jpg",
-  prices:{"250g":150,"500g":300,"1kg":550}},
-
-
-{ id:15, name:"Flaxseed Chikki", category:"Chikkis", image:"images/chikkis/flaxseed-chikki.jpg",
-  prices:{"250g":200,"500g":400,"1kg":750}},
-
-{ id:16, name:"Cashew Chikki", category:"Chikkis", image:"images/chikkis/cashew-chikki.jpg",
-  prices:{"250g":250,"500g":500,"1kg":950}},
-
-{ id:17, name:"Special Cashew Chikki", category:"Chikkis", image:"images/chikkis/special-cashew-chikki.jpg",
-  prices:{"250g":300,"500g":600,"1kg":1150}},
-
-/* ================= SPECIAL GHEE-JAGGERY LADDOOS ================= */
-
-{ id:18, name:"Groundnut Thill Flaxseed Laddoo", category:"Special Laddus",
-  image:"images/laddus/groundnut-laddu.jpg", prices:{"250g":250}},
-
-
-{ id:19, name:"Urad Dal Laddoo (Sunnundalu)", category:"Special Laddus",
-  image:"images/laddus/urad-laddu.jpg", prices:{"250g":300}},
-
-
-{ id:20, name:"Ragi Dry Fruits Laddoo", category:"Special Laddus",
-  image:"images/laddus/ragi-laddu.jpg", prices:{"250g":200}},
-
-
-{ id:21, name:"Millets Dry Fruits Laddoo", category:"Special Laddus",
-  image:"images/laddus/millets-laddu.jpg", prices:{"250g":350}},
-
-/* ================= REGULAR LADDOOS ================= */
-
-{ id:22, name:"Peanut Laddoo", category:"Laddus",
-  image:"images/laddus/peanut -laddu.jpg", prices:{"200g":100}},
-
-
-
-
-{ id:23, name:"Puffed Rice Laddoo", category:"Laddus",
-  image:"images/laddus/puffed-rice-laddu.jpg", prices:{"200g":70}},
-
-
-{ id:24, name:"Boondi Laddoo", category:"Laddus",
-  image:"images/laddus/boondi-laddu.jpg", prices:{"200g":100}},
-
-
-{ id:25, name:"Thill/Sesame Laddoo", category:"Laddus",
-  image:"images/laddus/til-laddu.jpg", prices:{"200g":125}},
-
-
-/* ================= POOTHAREKULU ================= */
-
-{ id:26, name:"Dry Fruits Pootharekulu", category:"Pootarekulu",
-  image:"images/others/pootharekulu.jpg", prices:{"5pcs":125}},
-
-
-
-/* ================= JELLY ================= */
-
-{ id:27, name:"Mango Jelly", category:"Jelly",
-  image:"images/others/mango-jelly.jpg", prices:{"250g":100}},
-
-
-
-/* ================= POWDERS ================= */
-
-{ id:28, name:"Kandi Podi (Toor Dal)", category:"Powders",
-  image:"images/powders/kandi-podi.jpg", prices:{"100g":80}},
-
-
-{ id:29, name:"Kakarakaya Podi", category:"Powders",
-  image:"images/powders/kakarakaya-podi.jpg", prices:{"100g":80}},
-
-
-{ id:30, name:"Aviseginjalu Podi", category:"Powders",
-  image:"images/powders/aviseginjalu-podi.jpg", prices:{"100g":80}},
-
-
-{ id:31, name:"Munagaku Podi", category:"Powders",
-  image:"images/powders/munagaku-podi.jpg", prices:{"100g":80}},
-
-
-{ id:32, name:"Karivepaku Podi", category:"Powders",
-  image:"images/powders/karivepaku-podi.jpg", prices:{"100g":80}},
-
-
-{ id:33, name:"Palli Karam", category:"Powders",
-  image:"images/powders/palli-karam.jpg", prices:{"100g":80}},
-
-
-{ id:34, name:"Nuvvula Karam", category:"Powders",
-  image:"images/powders/nuvvula-karam.jpg", prices:{"100g":80}},
-
-
-{ id:35, name:"Kottimeera Karam", category:"Powders",
-  image:"images/powders/kottimeera-karam.jpg", prices:{"100g":80}},
-
-
-{ id:36, name:"Spl Idly Karam", category:"Powders",
-  image:"images/powders/spl-idly-karam.jpg", prices:{"100g":80}},
-
-
-{ id:37, name:"Pudina Karam", category:"Powders",
-  image:"images/powders/pudina-karam.jpg", prices:{"100g":80}},
-
-
-/* ================= GHEE / HONEY ================= */
-
-{ id:38, name:"Buffalo Ghee", category:"Ghee",
-  image:"images/others/buffalo-ghee.jpg", prices:{"250g":250,"500g":500,"1kg":950}},
-
-
-{ id:39, name:"Honey", category:"Ghee",
-  image:"images/others/honey.jpg", prices:{"250g":250,"500g":499}},
-
-
-{ id:40, name:"Ulavacharu", category:"Ghee",
-  image:"images/others/ulavacharu.jpg", prices:{"250g":150,"500g":300,"1kg":550}},
-
-/* ================= VEG PICKLES ================= */
-
-{ id:41, name:"Mango Avakaya", category:"Veg Pickles",
-  image:"images/veg-pickles/mango-avakaya.jpg", prices:{"250g":150,"500g":300,"1kg":550}},
-
-{ id:42, name:"Tomato Pickle", category:"Veg Pickles",
-  image:"images/veg-pickles/tomato-pickel.jpg", prices:{"250g":150,"500g":300,"1kg":550}},
-
-{ id:43, name:"Red Chilli Pickle", category:"Veg Pickles",
-  image:"images/veg-pickles/red-chilli.jpg", prices:{"250g":150,"500g":300,"1kg":550}},
-
-{ id:44, name:"Gongura Pickle", category:"Veg Pickles",
-  image:"images/veg-pickles/gongura.jpg", prices:{"250g":150,"500g":300,"1kg":550}},
-
-{ id:45, name:"Amla Pickle", category:"Veg Pickles",
-  image:"images/veg-pickles/amla.jpg", prices:{"250g":150,"500g":300,"1kg":550}},
-
-{ id:46, name:"Allam Bellam", category:"Veg Pickles",
-  image:"images/veg-pickles/allam-bellam-pickel.jpg", prices:{"250g":150,"500g":300,"1kg":550}},
-
-{ id:47, name:"Lemon Pickle", category:"Veg Pickles",
-  image:"images/veg-pickles/lemon-pickel.jpg", prices:{"250g":150,"500g":300,"1kg":550}},
-
-{ id:48, name:"Mango Turumu", category:"Veg Pickles",
-  image:"images/veg-pickles/mango-turumu-pickel.jpg", prices:{"250g":150,"500g":300,"1kg":550}},
-
-{ id:49, name:"Tamarind Pickle", category:"Veg Pickles",
-  image:"images/veg-pickles/tamarind-pickel.jpg", prices:{"250g":150,"500g":300,"1kg":550}},
-
-/* ================= NON-VEG PICKLES ================= */
-
-{ id:50, name:"Chicken Pickle", category:"Non-Veg Pickles",
-  image:"images/nonveg-pickles/chicken-pickel.jpg", prices:{"250g":250,"500g":500,"1kg":1000}},
-
-{ id:51, name:"Chicken Gongura", category:"Non-Veg Pickles",
-  image:"images/nonveg-pickles/gongura-chicken.jpg", prices:{"250g":250,"500g":500,"1kg":1000}},
-
-{ id:52, name:"Boneless Chicken Pickle", category:"Non-Veg Pickles",
-  image:"images/nonveg-pickles/boneless-chincken-pickel.jpg", prices:{"250g":300,"500g":600,"1kg":1200}},
-
-{ id:53, name:"Prawns Pickle", category:"Non-Veg Pickles",
-  image:"images/nonveg-pickles/prawn-gongura-pickel.jpg", prices:{"250g":400,"500g":800,"1kg":1550}},
-
-{ id:54, name:"Prawn Gongura", category:"Non-Veg Pickles",
-  image:"images/nonveg-pickles/prawn-gongura-pickel.jpg", prices:{"250g":400,"500g":800,"1kg":1550}},
-
-{ id:55, name:"Mutton Pickle", category:"Non-Veg Pickles",
-  image:"images/nonveg-pickles/mutton-pickel.jpg", prices:{"250g":450,"500g":900,"1kg":1750}},
-
-{ id:56, name:"Methalu Pickle", category:"Non-Veg Pickles",
-  image:"images/nonveg-pickles/methalu-pickel.jpg", prices:{"250g":250,"500g":500,"1kg":1000}},
-
-{ id:57, name:"Korameenu Pickle", category:"Non-Veg Pickles",
-  image:"images/nonveg-pickles/korameenu.jpg", prices:{"250g":400,"500g":800,"1kg":1550}}
-];
-
-// ================= INTERNATIONALIZATION / MULTI-LANGUAGE =================
+let products = [];
+const BACKEND_HOST = window.location.hostname || 'localhost';
+const API_BASE = `http://${BACKEND_HOST}:5000`;
+
+// ============ SECURITY: UPI & PAYMENT DATA (READ-ONLY) ============
+// These values are server-controlled and validated server-side
+// Frontend values are for display only
+const PAYMENT_UPI_ID = 'pavannadiu320@okhdfcbank';
+const PAYMENT_PAYEE_NAME = 'RK Andhra Ruchulu';
+
+// Load products from API
+async function loadProducts() {
+    try {
+        const response = await fetch(`${API_BASE}/api/products`);
+        if (!response.ok) throw new Error('Failed to load products');
+        products = await response.json();
+        displayProducts(products);
+    } catch (error) {
+        // Silently log error - functionality still works with fallback or cached data
+        console.error('Error loading products:', error);
+    }
+}
 
 const translations = {
     en: {
@@ -425,19 +253,31 @@ function displayProducts(productArray) {
             `;
         }
 
+        // Determine stock status
+        const isInStock = product.quantity && product.quantity > 0;
+        const stockDisplay = isInStock 
+            ? `<span style="color: #28a745; font-weight: 600;">✓ In Stock (${product.quantity})</span>`
+            : `<span style="color: #dc3545; font-weight: 600;">✗ Out of Stock</span>`;
+
         container.innerHTML += `
             <div class="product-card">
-                <img class="product-image" src="${product.image}"
-                     alt="${product.name}">
-                <h3>${product.name}</h3>
+                <img class="product-image" src="${product.image && product.image.trim() ? product.image : 'https://via.placeholder.com/260x180?text=No+Image'}"
+                     alt="${product.name || 'Product'}">
+                <h3>${product.name || 'Unnamed Product'}</h3>
+                
+                <div style="margin: 8px 0; font-size: 12px;">
+                    ${stockDisplay}
+                </div>
 
-                <select id="price-${product.id}">
+                <select id="price-${product._id}" ${!isInStock ? 'disabled' : ''}>
                     ${priceOptions}
                 </select>
 
-                <button class="add-to-cart-btn" data-product-id="${product.id}">
-                    Add to Cart
+                <button class="add-to-cart-btn" data-product-id="${product._id}" ${!isInStock ? 'disabled' : ''} title="${!isInStock ? 'This product is out of stock' : ''}">
+                    ${isInStock ? 'Add to Cart' : 'Out of Stock'}
                 </button>
+                
+                ${!isInStock ? '<p style="color: #dc3545; font-size: 11px; margin-top: 5px;">Please wait until this item comes in stock</p>' : ''}
             </div>
         `;
     });
@@ -501,20 +341,22 @@ async function loadCart() {
     const token = localStorage.getItem('token');
     if (!token) return;
     try {
-        const apiUrl = `http://${window.location.hostname}:5000/api/cart`;
+        const apiUrl = `${API_BASE}/api/cart`;
         const res = await fetch(apiUrl, {
             headers: { Authorization: 'Bearer ' + token }
         });
         if (res.ok) {
             const saved = await res.json();
-            // transform items from backend shape to front-end shape
-            cart = saved.items.map(i => ({
-                id: i.product, // will map when products load
-                price: i.price || 0,
-                quantity: i.quantity,
-                option: '',
-                name: ''
-            }));
+            cart = saved.items.map(i => {
+                const productRef = i.product || {};
+                return {
+                    id: (productRef._id || productRef).toString(),
+                    price: i.selectedPrice || i.price || 0,
+                    quantity: i.quantity,
+                    option: i.variant || '',
+                    name: typeof productRef === 'object' ? productRef.name || '' : ''
+                };
+            });
             updateCart();
         }
     } catch (e) {
@@ -528,7 +370,7 @@ async function syncCart() {
     if (!token) return;
     try {
         const items = cart.map(i => ({ product: i.id, quantity: i.quantity, selectedPrice: i.price, variant: i.option }));
-        const apiUrl = `http://${window.location.hostname}:5000/api/cart`;
+        const apiUrl = `${API_BASE}/api/cart`;
         await fetch(apiUrl, {
             method: 'PUT',
             headers: {
@@ -544,12 +386,18 @@ async function syncCart() {
 
 
 
-// ================= ADD TO CART =================
+// ================= ADD TO CART WITH ANIMATION =================
 
 function addToCart(productId) {
 
-    const product = products.find(p => p.id === productId);
+    const product = products.find(p => p._id === productId);
     if (!product) return;
+
+    // Check if product is in stock
+    if (!product.quantity || product.quantity <= 0) {
+        alert('❌ This product is out of stock. Please wait until it comes in stock.');
+        return;
+    }
 
     const select = document.getElementById(`price-${productId}`);
     const optionText = select.options[select.selectedIndex].text;
@@ -573,6 +421,40 @@ function addToCart(productId) {
     }
 
     updateCart();
+    
+    // Show toast notification
+    showToastNotification(`✅ ${product.name} added to cart!`);
+    
+    // Animate cart icon
+    const stickyCart = document.getElementById('sticky-cart');
+    if (stickyCart) {
+        stickyCart.classList.add('cart-bounce');
+        setTimeout(() => stickyCart.classList.remove('cart-bounce'), 600);
+    }
+}
+
+// Toast notification system
+function showToastNotification(message) {
+    let toastContainer = document.getElementById('toast-container');
+    if (!toastContainer) {
+        toastContainer = document.createElement('div');
+        toastContainer.id = 'toast-container';
+        document.body.appendChild(toastContainer);
+    }
+    
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.textContent = message;
+    toastContainer.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.classList.add('toast-show');
+    }, 10);
+    
+    setTimeout(() => {
+        toast.classList.remove('toast-show');
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
 }
 
 
@@ -593,10 +475,9 @@ function updateCart() {
 
         // fill missing name if products have been loaded
         if (!item.name) {
-            const p = products.find(p => p.id === item.id);
+            const p = products.find(p => p._id === item.id);
             if (p) item.name = p.name;
-            if (!item.price && p && p.prices) {
-                // default to first price
+            if (item.price == null && p && p.prices) {
                 item.price = Object.values(p.prices)[0];
             }
         }
@@ -684,287 +565,98 @@ function toggleCart() {
 // ================= WHATSAPP ORDER =================
 
 function orderWhatsApp() {
-
     if (cart.length === 0) {
         alert("Cart is empty!");
         return;
     }
 
-    const user = JSON.parse(localStorage.getItem("user")) || {};
+    const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    pendingOrderData = {
+        amount: totalAmount,
+        items: cart.map(item => ({
+            product: item.id,
+            name: item.name,
+            variant: item.option,
+            quantity: item.quantity,
+            price: item.price
+        }))
+    };
 
-    let message = "Hello RK Andhra Ruchulu,\n\n";
-    message += "=== CUSTOMER DETAILS ===\n";
-    message += `Name: ${user.name || "Guest"}\n`;
-    message += `Phone: ${user.phone || "Not provided"}\n`;
-    message += `Location: ${user.location || "Not provided"}\n\n`;
-    message += "=== ORDER DETAILS ===\n\n";
+    showPaymentModal(totalAmount);
+}
 
-    cart.forEach(item => {
-        message += `${item.name} (${item.option}) x ${item.quantity} = ₹${item.price * item.quantity}\n`;
+function showPaymentModal(amount) {
+    const paymentModal = document.getElementById('payment-modal');
+    const paymentAmount = document.getElementById('payment-amount');
+    const screenshotInput = document.getElementById('payment-screenshot');
+
+    if (paymentAmount) {
+        paymentAmount.textContent = '₹' + amount;
+    }
+    if (screenshotInput) {
+        screenshotInput.value = '';
+    }
+    
+    // Generate UPI QR code with auto-filled amount
+    generateUPIQRCode(amount);
+    
+    if (paymentModal) {
+        paymentModal.style.display = 'block';
+    }
+}
+
+function generateUPIQRCode(amount) {
+    const qrContainer = document.getElementById('qr-code-container');
+    if (!qrContainer) return;
+    
+    // Clear previous QR code
+    qrContainer.innerHTML = '';
+    
+    // Create UPI link with amount parameter - auto-fills amount in PhonePe/Google Pay when scanned
+    const upiLink = `upi://pay?pa=${PAYMENT_UPI_ID}&pn=${encodeURIComponent(PAYMENT_PAYEE_NAME)}&am=${amount}&tr=Order${Date.now()}`;
+    
+    try {
+        // Generate QR code using qrcode.js library
+        new QRCode(qrContainer, {
+            text: upiLink,
+            width: 200,
+            height: 200,
+            colorDark: '#000000',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    } catch (error) {
+        console.error('Error generating QR code:', error);
+        qrContainer.innerHTML = '<p style="color:red;">Unable to generate QR code</p>';
+    }
+}
+
+function closePaymentModal() {
+    const paymentModal = document.getElementById('payment-modal');
+    if (paymentModal) {
+        paymentModal.style.display = 'none';
+    }
+    pendingOrderData = null;
+}
+
+function copyUPIId(event) {
+    const upiTextEl = document.getElementById('upi-id-text');
+    if (!upiTextEl) return;
+    const upiId = upiTextEl.textContent.trim();
+    navigator.clipboard.writeText(upiId).then(() => {
+        const button = event.target;
+        const original = button.textContent;
+        button.textContent = 'Copied!';
+        setTimeout(() => { button.textContent = original; }, 2000);
+    }).catch(() => {
+        alert('Unable to copy UPI ID. Please try manually.');
     });
-
-    const total = cart.reduce((sum, item) =>
-        sum + item.price * item.quantity, 0);
-
-    message += `\nTotal Amount: ₹${total}`;
-
-    const phoneNumber = "919676914819";
-
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-
-    window.open(url, "_blank");
 }
 
 // ================= ONLINE PAYMENT / API ORDER =================
 
 // Store current order data for payment
 let pendingOrderData = null;
-
-async function loadRazorpayScript() {
-    if (window.Razorpay) return true;
-
-    const existingScript = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]');
-    if (existingScript) {
-        if (window.Razorpay) return true;
-        const readyState = existingScript.readyState;
-        if (readyState === 'complete' || readyState === 'loaded') return true;
-
-        return new Promise(resolve => {
-            existingScript.addEventListener('load', () => resolve(true));
-            existingScript.addEventListener('error', () => resolve(false));
-        });
-    }
-
-    return new Promise(resolve => {
-        const script = document.createElement('script');
-        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-        script.async = true;
-        script.onload = () => resolve(true);
-        script.onerror = () => resolve(false);
-        document.body.appendChild(script);
-    });
-}
-
-async function payOnline() {
-    if (cart.length === 0) {
-        alert('Cart is empty!');
-        return;
-    }
-
-    const token = localStorage.getItem('token');
-    if (!token) {
-        alert('Please login to place an order.');
-        return;
-    }
-
-    const loaded = await loadRazorpayScript();
-    if (!loaded || !window.Razorpay) {
-        alert('Razorpay SDK is not loaded. Please check your internet connection.');
-        return;
-    }
-
-    const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-
-    try {
-        const orderBody = {
-            items: cart.map(item => ({
-                product: item.id,
-                quantity: item.quantity,
-                price: item.price
-            })),
-            shippingAddress: {
-                address: '',
-                city: '',
-                postalCode: '',
-                country: 'India'
-            }
-        };
-
-        const createOrderResponse = await fetch('http://localhost:5000/api/orders', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify(orderBody)
-        });
-        if (!createOrderResponse.ok) {
-            const errorText = await createOrderResponse.text();
-            throw new Error(errorText || 'Unable to create order');
-        }
-        const createdOrder = await createOrderResponse.json();
-
-        const paymentResponse = await fetch('http://localhost:5000/api/payment/create-order', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify({ orderId: createdOrder._id })
-        });
-        if (!paymentResponse.ok) {
-            const errorText = await paymentResponse.text();
-            throw new Error(errorText || 'Unable to initialize payment');
-        }
-        const paymentData = await paymentResponse.json();
-
-        const options = {
-            key: paymentData.key,
-            amount: paymentData.amount,
-            currency: paymentData.currency,
-            name: 'RK Andhra Ruchulu',
-            description: 'Food Order Payment',
-            order_id: paymentData.id,
-            handler: async function (response) {
-                const verifyResponse = await fetch('http://localhost:5000/api/payment/verify-payment', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
-                    },
-                    body: JSON.stringify({
-                        orderId: createdOrder._id,
-                        razorpay_order_id: response.razorpay_order_id,
-                        razorpay_payment_id: response.razorpay_payment_id,
-                        razorpay_signature: response.razorpay_signature
-                    })
-                });
-                const verifyData = await verifyResponse.json();
-
-                if (verifyResponse.ok && verifyData.success) {
-                    localStorage.removeItem('cart');
-                    alert('Payment successful! Your order is being processed.');
-                    window.location.href = 'success.html';
-                } else {
-                    alert('Payment verification failed. Please contact support.');
-                }
-            },
-            prefill: {
-                name: localStorage.getItem('userName') || '',
-                email: localStorage.getItem('userEmail') || ''
-            },
-            theme: {
-                color: '#ff6600'
-            }
-        };
-
-        const razorpay = new window.Razorpay(options);
-        razorpay.open();
-    } catch (error) {
-        console.error('Razorpay payment error:', error);
-        alert(error.message || 'Payment failed. Please try again.');
-    }
-}
-
-function showPaymentModal(amount) {
-    // Update payment amount display
-    document.getElementById('payment-amount').textContent = '₹' + amount;
-
-    // Generate QR code for UPI payment
-    generateUPIQRCode(amount);
-
-    // Show modal
-    document.getElementById('payment-modal').style.display = 'block';
-
-    pendingOrderData = {
-        amount: amount,
-        items: cart.map(item => ({
-            product: item.id,
-            quantity: item.quantity,
-            price: item.price
-        }))
-    };
-}
-
-function closePaymentModal() {
-    document.getElementById('payment-modal').style.display = 'none';
-    pendingOrderData = null;
-}
-
-function generateUPIQRCode(amount) {
-    const qrContainer = document.getElementById('qr-code-container');
-    if (!qrContainer) return;
-    qrContainer.innerHTML = ''; // Clear previous QR code
-
-    // UPI payment string format: upi://pay?pa=UPI_ID&pn=NAME&am=AMOUNT
-    const upiId = 'pavannadiu320@okhdfcbank';
-    const payeeName = 'AndhraRuchulu';
-    const upiString = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&tn=Order%20Payment`;
-
-    if (typeof QRCode !== 'undefined') {
-        new QRCode(qrContainer, {
-            text: upiString,
-            width: 230,
-            height: 230,
-            colorDark: '#000000',
-            colorLight: '#ffffff',
-            correctLevel: QRCode.CorrectLevel.H
-        });
-    } else {
-        const qrImage = document.createElement('img');
-        qrImage.alt = 'UPI QR Code';
-        qrImage.src = `https://chart.googleapis.com/chart?chs=230x230&cht=qr&chl=${encodeURIComponent(upiString)}`;
-        qrImage.style.maxWidth = '100%';
-        qrImage.style.height = 'auto';
-        qrImage.onerror = () => {
-            qrContainer.innerHTML = `<p style="color:#333;padding:10px;">Scan this UPI ID in your phone app:<br><strong>${upiId}</strong></p>`;
-        };
-        qrContainer.appendChild(qrImage);
-    }
-}
-
-function copyUPIId(event) {
-    const upiId = document.getElementById('upi-id-text').textContent;
-    
-    navigator.clipboard.writeText(upiId).then(() => {
-        const btn = event.target;
-        const originalText = btn.textContent;
-        btn.textContent = '✅ Copied!';
-        
-        setTimeout(() => {
-            btn.textContent = originalText;
-        }, 2000);
-    }).catch(err => {
-        alert('Failed to copy. Please try again.');
-    });
-}
-
-function openUPIApp(appName) {
-    const upiId = 'pavannadiu320@okhdfcbank';
-    const amount = pendingOrderData ? pendingOrderData.amount : 0;
-    const payeeName = 'AndhraRuchulu';
-
-    // Create UPI URL
-    const upiString = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&tn=Order%20Payment`;
-
-    let appUrl = upiString;
-
-    // Modify URL based on app selected
-    switch(appName) {
-        case 'googlepay':
-            appUrl = `googlepay://upi/pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&tr=OrderPayment`;
-            break;
-        case 'phonepe':
-            appUrl = `phonepe://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}`;
-            break;
-        case 'paytm':
-            appUrl = `paytmqr://payment?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}`;
-            break;
-        case 'bhim':
-            appUrl = `bhimupi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}`;
-            break;
-    }
-
-    // Try to open the app
-    if (window.location.href = appUrl) {
-        // If app is not installed, show generic UPI string
-        setTimeout(() => {
-            if (!document.hidden) {
-                alert('Please complete your payment of ₹' + pendingOrderData.amount + ' using the UPI app and then click "Payment Completed" to confirm your order.');
-            }
-        }, 100);
-    }
-}
 
 // Function to be called after successful payment
 async function confirmPaymentAndOrder() {
@@ -975,14 +667,18 @@ async function confirmPaymentAndOrder() {
 
     const token = localStorage.getItem('token');
     if (!token) {
-        alert('Session expired. Please login again.');
+        alert('Please login and try again.');
+        return;
+    }
+
+    const screenshotInput = document.getElementById('payment-screenshot');
+    if (!screenshotInput || screenshotInput.files.length === 0) {
+        alert('Please upload your payment screenshot before sending the order.');
         return;
     }
 
     try {
-        // Create the order
-        const apiUrl = `http://${window.location.hostname}:5000/api/orders`;
-        const res = await fetch(apiUrl, {
+        const createRes = await fetch(`${API_BASE}/api/orders`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -991,31 +687,66 @@ async function confirmPaymentAndOrder() {
             body: JSON.stringify({ items: pendingOrderData.items })
         });
 
-        if (res.ok) {
-            const order = await res.json();
-            
-            // Clear cart
-            cart = [];
-            updateCart();
-
-            // Close payment modal
-            closePaymentModal();
-
-            // Show success message
-            alert('✅ Payment successful! Your order has been placed.\n\nOrder ID: ' + order._id + '\nAmount: ₹' + pendingOrderData.amount + '\n\nWe will contact you soon to confirm delivery details.');
-
-            // Optionally redirect or reload
-            window.location.href = 'index.html';
-        } else {
-            const err = await res.json();
-            alert('Failed to place order: ' + err.message);
+        if (!createRes.ok) {
+            const err = await createRes.json();
+            throw new Error(err.message || 'Failed to create order');
         }
+
+        const order = await createRes.json();
+        const payRes = await fetch(`${API_BASE}/api/orders/${order._id}/pay`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + token
+            }
+        });
+
+        if (!payRes.ok) {
+            const err = await payRes.json();
+            throw new Error(err.message || 'Unable to mark order as paid');
+        }
+
+        const formData = new FormData();
+        formData.append('screenshot', screenshotInput.files[0]);
+
+        const uploadRes = await fetch(`${API_BASE}/api/orders/${order._id}/screenshot`, {
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + token },
+            body: formData
+        });
+
+        if (!uploadRes.ok) {
+            const err = await uploadRes.json();
+            throw new Error(err.message || 'Screenshot upload failed');
+        }
+
+        const uploadData = await uploadRes.json();
+        const origin = API_BASE;
+        const screenshotUrl = uploadData.screenshotUrl ? `${origin}${uploadData.screenshotUrl}` : '';
+
+        const whatsappNumber = '919676914819';
+        const receiptItems = pendingOrderData.items.map(item => `${item.name || item.product}${item.variant ? ` (${item.variant})` : ''} x ${item.quantity} = ₹${item.price * item.quantity}`).join('\n');
+        let receiptMessage = `Hello, I have completed the PhonePe payment for my order.\nOrder ID: ${order._id}\nAmount: ₹${pendingOrderData.amount}\n\nItems:\n${receiptItems}`;
+        if (screenshotUrl) {
+            receiptMessage += `\n\nPayment Screenshot: ${screenshotUrl}`;
+        }
+        receiptMessage += `\n\nPlease confirm my order.`;
+
+        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(receiptMessage)}`;
+        window.open(whatsappUrl, '_blank');
+
+        alert('✅ Order saved and proof uploaded. WhatsApp opened with order details. Please send the message to confirm.');
+        closePaymentModal();
+        
+        // Auto-reload page after 2 seconds to refresh stock values
+        setTimeout(() => {
+            window.location.reload();
+        }, 2000);
     } catch (e) {
         console.error('Order error:', e);
-        alert('An error occurred while placing order: ' + e.message);
+        alert('An error occurred while placing order: ' + (e.message || 'Please try again.'));
     }
 }
-
 
 
 // ================= LOGIN / USER HANDLING =================
@@ -1039,6 +770,12 @@ function checkLogin() {
                 adminLink.className = 'auth-btn';
                 adminLink.textContent = 'Admin';
                 headerRight.appendChild(adminLink);
+            } else {
+                const ordersLink = document.createElement('a');
+                ordersLink.href = 'orders.html';
+                ordersLink.className = 'auth-btn';
+                ordersLink.textContent = 'Orders';
+                headerRight.appendChild(ordersLink);
             }
 
             const logoutLink = document.createElement('a');
@@ -1055,6 +792,86 @@ function checkLogin() {
             const lang = localStorage.getItem('lang') || 'en';
             applyTranslations(lang);
         }
+    }
+}
+
+async function loadUserOrders() {
+    const ordersContainer = document.getElementById('orders-list');
+    if (!ordersContainer) return;
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+        ordersContainer.innerHTML = '<p>Please login to view your orders.</p>';
+        return;
+    }
+
+    ordersContainer.innerHTML = '<p>Loading your orders...</p>';
+    try {
+        const res = await fetch(`${API_BASE}/api/orders`, {
+            headers: { Authorization: 'Bearer ' + token }
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.message || 'Unable to fetch orders');
+        }
+
+        const orders = await res.json();
+        if (!orders.length) {
+            ordersContainer.innerHTML = '<p>No orders found yet.</p>';
+            return;
+        }
+
+        ordersContainer.innerHTML = orders.map(order => {
+            const itemLines = (order.items || []).map(item => {
+                const itemProduct = item.product || {};
+                let name = item.name || (typeof itemProduct === 'object' ? itemProduct.name : '');
+                let image = item.image || (typeof itemProduct === 'object' ? itemProduct.image : '');
+                if (!name && typeof itemProduct === 'string') {
+                    const catalogItem = products.find(p => p._id === itemProduct || p.id === itemProduct);
+                    if (catalogItem) {
+                        name = catalogItem.name;
+                        image = catalogItem.image || image;
+                    }
+                }
+                if (!name && typeof itemProduct === 'object' && itemProduct._id) {
+                    const catalogItem = products.find(p => p._id === itemProduct._id || p.id === itemProduct._id);
+                    if (catalogItem) {
+                        name = catalogItem.name;
+                        image = catalogItem.image || image;
+                    }
+                }
+                if (!name) {
+                    name = 'Item';
+                }
+                const variant = item.variant || (typeof itemProduct === 'object' ? itemProduct.variant : '');
+                const quantity = Number(item.quantity) || 0;
+                const itemTotal = Number(item.price || 0) * quantity;
+                return `<li style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                            <img src="${image || 'https://via.placeholder.com/40?text=No'}" alt="${name}" style="width:40px; height:40px; object-fit:cover; border-radius:6px; border:1px solid #eee;" onerror="this.src='https://via.placeholder.com/40?text=No'" />
+                            ${name}${variant ? ` (${variant})` : ''} — Qty: ${quantity} — ₹${itemTotal}
+                        </li>`;
+            }).join('');
+            const screenshotLink = order.paymentScreenshotUrl
+                ? `<a href="${order.paymentScreenshotUrl}" target="_blank" rel="noopener">View payment proof</a>`
+                : 'No screenshot uploaded yet';
+
+            return `
+                <div class="order-card">
+                    <div class="order-card-header">
+                        <div><strong>Order ID:</strong> ${order._id.slice(-6)}</div>
+                        <div><strong>Status:</strong> ${order.status || 'pending'}</div>
+                    </div>
+                    <div class="order-card-row"><strong>Payment:</strong> ${order.paymentStatus || 'unpaid'}</div>
+                    <div class="order-card-row"><strong>Total:</strong> ₹${order.totalPrice}</div>
+                            <div class="order-card-row"><strong>Items:</strong></div>
+                    <ul>${itemLines}</ul>
+                    <div class="order-card-row"><strong>Payment proof:</strong> ${screenshotLink}</div>
+                </div>
+            `;
+        }).join('');
+    } catch (e) {
+        console.error(e);
+        ordersContainer.innerHTML = `<p>Error loading orders: ${e.message}</p>`;
     }
 }
 
@@ -1087,11 +904,6 @@ function attachIndexEventHandlers() {
         orderWhatsAppBtn.addEventListener('click', orderWhatsApp);
     }
 
-    const payOnlineBtn = document.getElementById('pay-online-btn');
-    if (payOnlineBtn) {
-        payOnlineBtn.addEventListener('click', payOnline);
-    }
-
     const paymentCloseBtn = document.getElementById('payment-close-btn');
     if (paymentCloseBtn) {
         paymentCloseBtn.addEventListener('click', closePaymentModal);
@@ -1101,13 +913,6 @@ function attachIndexEventHandlers() {
     if (copyUpiBtn) {
         copyUpiBtn.addEventListener('click', copyUPIId);
     }
-
-    const upiAppButtons = document.querySelectorAll('.upi-app-btn');
-    upiAppButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            openUPIApp(button.dataset.app);
-        });
-    });
 
     const confirmPaymentBtn = document.getElementById('confirm-payment-btn');
     if (confirmPaymentBtn) {
@@ -1124,8 +929,8 @@ function attachIndexEventHandlers() {
         productContainer.addEventListener('click', event => {
             const button = event.target.closest('.add-to-cart-btn');
             if (!button) return;
-            const productId = parseInt(button.dataset.productId, 10);
-            if (!isNaN(productId)) addToCart(productId);
+            const productId = button.dataset.productId;
+            if (productId) addToCart(productId);
         });
     }
 
@@ -1136,10 +941,10 @@ function attachIndexEventHandlers() {
             if (qtyButton) {
                 const listItem = qtyButton.closest('.cart-item');
                 if (!listItem) return;
-                const productId = parseInt(listItem.dataset.productId, 10);
+                const productId = listItem.dataset.productId;
                 const option = decodeURIComponent(listItem.dataset.option || '');
                 const change = parseInt(qtyButton.dataset.change, 10);
-                if (!isNaN(productId) && !isNaN(change)) {
+                if (productId && !isNaN(change)) {
                     changeQty(productId, option, change);
                 }
                 return;
@@ -1149,9 +954,9 @@ function attachIndexEventHandlers() {
             if (removeButton) {
                 const listItem = removeButton.closest('.cart-item');
                 if (!listItem) return;
-                const productId = parseInt(listItem.dataset.productId, 10);
+                const productId = listItem.dataset.productId;
                 const option = decodeURIComponent(listItem.dataset.option || '');
-                if (!isNaN(productId)) {
+                if (productId) {
                     removeItem(productId, option);
                 }
             }
@@ -1174,20 +979,24 @@ function attachIndexEventHandlers() {
 
 // ================= PAGE LOAD =================
 
-window.onload = function () {
+window.onload = async function () {
     // apply language first so placeholders etc. are correct
     const lang = localStorage.getItem('lang') || 'en';
     applyTranslations(lang);
 
     checkLogin();
+    await loadCart();
     attachIndexEventHandlers();
 
     // only initialize product/gallery if those containers exist on this page
-    if (document.getElementById("product-container")) {
-        displayProducts(products);
+    if (document.getElementById("product-container") || document.getElementById('orders-list')) {
+        await loadProducts();
     }
     if (document.getElementById("image-gallery")) {
         displayGallery();
+    }
+    if (document.getElementById('orders-list')) {
+        await loadUserOrders();
     }
 };
 

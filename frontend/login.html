@@ -30,13 +30,16 @@
     <h2 data-i18n="loginTitle">Login</h2>
 
     <input type="text" id="login-identifier" 
-        placeholder="Email or Phone Number" data-i18n-placeholder="emailOrPhone">
+        placeholder="Email or Phone Number" data-i18n-placeholder="emailOrPhone"
+        autocomplete="email" spellcheck="false" required>
 
     <input type="text" id="login-location" 
-        placeholder="Location (optional)" data-i18n-placeholder="location">
+        placeholder="Location (optional)" data-i18n-placeholder="location"
+        spellcheck="false">
 
     <input type="password" id="login-password" 
-        placeholder="Password" data-i18n-placeholder="password">
+        placeholder="Password" data-i18n-placeholder="password"
+        autocomplete="current-password" required>
 
     <button id="login-button" data-i18n="loginBtn">Login</button>
     <p><a href="forgot.html">Forgot password?</a></p>
